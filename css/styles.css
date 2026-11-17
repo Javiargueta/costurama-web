@@ -232,3 +232,380 @@ a.footer-social:hover {
   color: var(--accent);
 }
 
+
+/* ==========================================================================
+   Ajustes de noviembre 2026: heros, centrado, grids y diseño para celular
+   ========================================================================== */
+
+*:not(h1):not(h2):not(h3):not(h4) {
+  letter-spacing: normal !important;
+}
+
+.eyebrow,
+.footer-grid h3,
+.photo-caption {
+  text-transform: none !important;
+}
+
+/* Encabezados de sección centrados */
+.section-heading {
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.section-heading p {
+  margin-inline: auto;
+}
+
+.path-header {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  text-align: center;
+}
+
+.gallery-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.closing {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.closing .button-row {
+  justify-content: center;
+}
+
+.before-section > h2,
+.before-section > p {
+  text-align: center;
+}
+
+/* Texto centrado en todas las cards */
+.path-card,
+.service-card,
+.machine-card,
+.technical-grid article,
+.availability-notice,
+.process > div,
+.includes > div,
+.empty {
+  text-align: center;
+}
+
+.path-top {
+  justify-content: center;
+}
+
+.path-card h3 {
+  white-space: normal;
+}
+
+.path-bottom {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.service-card > div:last-child {
+  padding: 20px 44px 22px;
+}
+
+.technical-grid article svg {
+  margin-inline: auto;
+}
+
+.includes > div {
+  align-items: center;
+  flex-direction: column;
+}
+
+.availability-notice {
+  margin-inline: auto;
+}
+
+.machine-info .text-link {
+  justify-content: center;
+}
+
+/* Celular */
+@media (width <= 760px) {
+  .path-grid,
+  .services-grid,
+  .home-services,
+  .service-list,
+  .gallery,
+  .gallery.compact,
+  .technical-grid,
+  .machines-grid,
+  .includes,
+  .process,
+  .about-photos {
+    gap: 12px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .path-grid > *,
+  .services-grid > *,
+  .gallery > *,
+  .technical-grid > *,
+  .machines-grid > *,
+  .includes > *,
+  .process > *,
+  .about-photos > * {
+    grid-column: auto !important;
+  }
+
+  .path-grid > :last-child:nth-child(odd),
+  .services-grid > :last-child:nth-child(odd),
+  .gallery > :last-child:nth-child(odd),
+  .technical-grid > :last-child:nth-child(odd),
+  .machines-grid > :last-child:nth-child(odd),
+  .includes > :last-child:nth-child(odd),
+  .process > :last-child:nth-child(odd),
+  .about-photos > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  .services-grid .service-card .photo {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .services-grid > .service-card:last-child:nth-child(odd) {
+    align-items: center;
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services-grid > .service-card:last-child:nth-child(odd) > div:last-child {
+    padding: 16px;
+  }
+
+  .gallery > .gallery-item:last-child:nth-child(odd) .photo,
+  .about-photos > :last-child:nth-child(odd) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .machines-grid > .machine-card:last-child:nth-child(odd) {
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .path-card {
+    display: block;
+    padding: 22px 12px;
+  }
+
+  .path-top svg {
+    width: 26px;
+  }
+
+  .path-card h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin: 12px 0 0;
+  }
+
+  .path-bottom {
+    margin-top: 10px;
+  }
+
+  .service-card > div:last-child {
+    padding: 12px 10px 14px;
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+  }
+
+  .round-arrow {
+    display: none;
+  }
+
+  .technical-grid article {
+    padding: 20px 12px;
+  }
+
+  .technical-grid h3 {
+    font-size: 17px;
+    margin-block: 12px 0;
+  }
+
+  .process > div {
+    padding-top: 16px;
+  }
+
+  .process h3 {
+    font-size: 17px;
+    margin-bottom: 0;
+  }
+
+  .includes > div {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 12px;
+  }
+
+  .service-card p,
+  .path-bottom > span,
+  .path-header > span:last-child,
+  .technical-grid p,
+  .process p,
+  .machine-info .eyebrow,
+  .gallery-disclaimer,
+  .section-heading p,
+  .intro-text {
+    display: none !important;
+  }
+
+  .section-heading {
+    align-items: center;
+  }
+
+  .gallery-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .trust,
+  .trust > div:first-child {
+    text-align: center;
+  }
+
+  .trust .numbers {
+    justify-content: center;
+  }
+
+  .trust .numbers > div {
+    align-items: center;
+  }
+
+  .form-section > div:first-child,
+  .contact-grid h2,
+  .contact-whatsapp,
+  .faq .section-heading,
+  .machine-detail > div:last-child > h1,
+  .machine-detail > div:last-child > p,
+  main > .section > h1,
+  main > .section > p {
+    text-align: center;
+  }
+
+  .form-section > div > p {
+    margin-inline: auto;
+  }
+
+  .form-note {
+    text-align: left;
+  }
+
+  .contact-whatsapp svg {
+    margin-inline: auto;
+  }
+
+  .closing .button-row {
+    width: 100%;
+  }
+
+  .footer-grid {
+    text-align: center;
+  }
+
+  .footer-grid .logo,
+  .footer-grid .footer-social,
+  .footer-grid .text-link {
+    justify-content: center;
+  }
+
+  .footer-grid .logo img {
+    margin-inline: auto;
+  }
+
+  .footer-bottom {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (width <= 380px) {
+  .path-card h3 {
+    font-size: 15px;
+  }
+}
+
+.path-section {
+  padding-top: 56px;
+}
+
+.path-header {
+  align-items: center !important;
+}
+
+.before-overlay img {
+  width: min(1280px, calc(100vw - 112px));
+}
+
+@media (width <= 1100px) {
+  .before-overlay img {
+    width: calc(100vw - 64px);
+  }
+}
+
+@media (width <= 760px) {
+  .path-section {
+    padding-top: 40px;
+  }
+
+  .before-overlay img {
+    width: calc(100vw - 40px);
+  }
+}
+
+.footer-grid h3 {
+  letter-spacing: normal !important;
+}
+
+.breadcrumb span {
+  margin-left: 4px;
+}
+
+@media (width <= 760px) {
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width <= 760px) {
+  .hero-copy,
+  .detail-hero > div:first-child,
+  .page-intro {
+    text-align: center;
+  }
+
+  .hero-copy .eyebrow {
+    justify-content: center;
+  }
+
+  .hero-copy > p,
+  .page-intro > p,
+  .detail-hero p {
+    margin-inline: auto;
+  }
+
+  .hero-copy .button-row {
+    justify-content: center;
+  }
+
+  .hero-note {
+    justify-content: center;
+    text-align: left;
+  }
+}

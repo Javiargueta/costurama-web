@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Costurama — interacciones del sitio
+   Costurama, interacciones del sitio
    JavaScript básico, sin librerías ni dependencias.
 
    Secciones:
@@ -86,7 +86,7 @@
     modal.setAttribute('aria-label', title);
     modal.innerHTML =
       '<button class="close" aria-label="Cerrar ventana">' + icon('x', 24) + '</button>' +
-      '<span class="eyebrow">COSTURAMA · HABLEMOS</span>' +
+      '<span class="eyebrow">Hablemos</span>' +
       '<h2></h2>';
     modal.querySelector('h2').textContent = title;
     backdrop.appendChild(modal);
@@ -323,12 +323,11 @@
     var category = gallery.getAttribute('data-category') || 'Nuestro oficio';
     var index = startIndex;
 
-    function titleFor(i) { return 'Referencia ' + (i + 1) + ' · ' + category; }
+    function titleFor(i) { return category + ' (' + (i + 1) + ' de ' + total + ')'; }
 
     var modal = openModal(titleFor(index));
     modal.insertAdjacentHTML('beforeend',
-      '<div class="photo"><img alt="Referencia visual: trabajo de referencia" loading="lazy"></div>' +
-      '<p>[Fotografía real y descripción del trabajo por agregar]</p>' +
+      '<div class="photo"><img alt="Trabajo hecho en Costurama" loading="lazy"></div>' +
       '<div class="button-row">' +
         '<button class="button secondary" type="button">Anterior</button>' +
         '<button class="button primary" type="button">Siguiente ' + icon('arrow-right', 16) + '</button>' +
