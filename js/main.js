@@ -210,7 +210,7 @@
       '<p>Elige una opción. Te ayudamos con los siguientes pasos.</p>' +
       '<div class="quote-choices">' + choices + '</div>' +
       '<button class="button whatsapp" type="button">' + icon('message-circle', 18) +
-        ' Continuar a WhatsApp ' + icon('arrow-up-right', 17) + '</button>' +
+        ' Continuar a WhatsApp</button>' +
       '<a class="modal-form-link" href="' + QUOTE_OPTIONS[quoteChoice].link + '">' +
         'Prefiero completar un formulario ' + icon('arrow-right', 16) + '</a>');
 
