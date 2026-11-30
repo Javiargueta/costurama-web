@@ -1759,18 +1759,12 @@ a.footer-social {
   transform: translate(2px, -2px);
 }
 
-/* Fila 1 · Pieza ejecutiva oscura (span 6): Uniformes empresariales */
+/* Fila 1 · Pieza horizontal (span 6): Uniformes empresariales (sin foco especial) */
 .bento-card--corp {
-  background: #0e0e0d;
-  border-color: #22201d;
   display: grid;
   grid-column: span 6;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   min-height: 308px;
-}
-
-.bento-card--corp:hover {
-  border-color: #3d3933;
 }
 
 .bento-card--corp .bento-copy {
@@ -1778,19 +1772,11 @@ a.footer-social {
 }
 
 .bento-card--corp h3 {
-  color: var(--primary-foreground);
-  font-size: clamp(23px, 2.1vw, 29px);
+  font-size: clamp(22px, 2vw, 26px);
 }
 
 .bento-card--corp p {
-  color: #bdb4a3;
-  font-size: 15px;
-  margin-top: 10px;
   max-width: 30ch;
-}
-
-.bento-card--corp .bento-cta {
-  color: var(--accent);
 }
 
 /* Fila 1 · Piezas verticales (span 3 + span 3): Ropa médica y Escolares */
@@ -1840,10 +1826,8 @@ a.footer-social {
   color: #fff;
 }
 
-/* Fila 2 · Pieza tono piedra cálida (span 5): Reparación y ajuste */
+/* Fila 2 · Pieza horizontal (span 5): Reparación y ajuste */
 .bento-card--repair {
-  background: var(--soft);
-  border-color: #e5ded2;
   display: grid;
   grid-column: span 5;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -1882,7 +1866,7 @@ a.footer-social {
 }
 
 .bento-card--custom h3 {
-  font-size: clamp(22px, 2vw, 27px);
+  font-size: clamp(22px, 2vw, 26px);
 }
 
 .bento-card--custom p {
@@ -1910,22 +1894,30 @@ a.footer-social {
   }
 }
 
-/* Celular: Carrusel fluido estilo Apple + Bento Grid móvil */
+/* Celular: Carrusel fluido centrado + Bento Grid móvil */
 @media (width <= 760px) {
-  .path-section {
+  main {
     overflow-x: clip;
   }
 
+  .path-section {
+    container-type: inline-size;
+    overflow-x: visible;
+  }
+
   .path-grid {
+    --card-w: min(286px, calc(100cqw - 34px));
+    --side-pad: calc(50cqw + 20px - (var(--card-w) / 2));
     -webkit-overflow-scrolling: touch;
     display: flex !important;
     flex-wrap: nowrap;
-    gap: 14px !important;
+    gap: 12px !important;
     margin-inline: -20px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding: 6px 20px 12px;
-    scroll-padding-inline: 20px;
+    padding: 8px var(--side-pad) 16px;
+    position: relative;
+    scroll-padding-inline: 0;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -1936,30 +1928,20 @@ a.footer-social {
 
   .path-grid > * {
     display: flex !important;
-    flex: 0 0 min(308px, calc(100% - 44px));
+    flex: 0 0 var(--card-w);
     flex-direction: column;
     justify-content: space-between;
     min-height: 204px;
     padding: 24px 22px !important;
+    scroll-snap-align: center;
     scroll-snap-stop: always;
     text-align: left;
     transition:
-      transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.26s ease;
     will-change: transform, opacity;
-  }
-
-  .path-grid > :first-child {
-    scroll-snap-align: start;
-  }
-
-  .path-grid > :nth-child(2) {
-    scroll-snap-align: center;
-  }
-
-  .path-grid > :last-child {
-    scroll-snap-align: end;
   }
 
   .path-grid.is-carousel > *:not(.is-active) {
@@ -1978,7 +1960,7 @@ a.footer-social {
   }
 
   .path-card h3 {
-    font-size: 20px;
+    font-size: clamp(18px, 5.2vw, 20px);
     line-height: 1.2;
     margin: 18px 0 6px;
   }
@@ -2033,7 +2015,9 @@ a.footer-social {
   .bento-card,
   .bento-card--corp,
   .bento-card--repair {
-    border: 1px solid #00000014;
+    background: #e6e2dc;
+    background-clip: padding-box;
+    border: 1px solid var(--line);
     border-radius: 16px;
     display: block;
     min-height: 0;
@@ -2116,23 +2100,16 @@ a.footer-social {
     display: none !important;
   }
 
-  .bento-card .bento-copy h3 {
+  .bento-card .bento-copy h3,
+  .bento-card--corp .bento-copy h3,
+  .bento-card--custom .bento-copy h3 {
     color: #fff;
-    font-size: clamp(13.5px, 3.7vw, 15.5px);
+    font-size: clamp(14px, 3.9vw, 16px);
     font-weight: 700;
     letter-spacing: -0.015em;
     line-height: 1.16;
     margin: 0;
     text-shadow: 0 1px 3px #00000059;
-  }
-
-  .bento-card--corp .bento-copy h3 {
-    font-size: clamp(16.5px, 4.7vw, 20px);
-    line-height: 1.13;
-  }
-
-  .bento-card--custom .bento-copy h3 {
-    font-size: clamp(15px, 4.2vw, 17.5px);
   }
 
   .bento-card .bento-arrow,
@@ -2163,11 +2140,442 @@ a.footer-social {
   }
 }
 
+/* ==========================================================================
+   Sistema de microinteracciones fluidas, sutiles y táctiles
+   ========================================================================== */
+:root {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+summary:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.button,
+.floating-whatsapp,
+.text-link,
+.bento-card,
+a.path-card,
+.service-card,
+.machine-card,
+.gallery-item,
+.quote-choices button,
+.faq summary,
+.nav-drop > button,
+.dropdown a,
+.dropdown > button,
+.mobile-toggle,
+.close,
+.thumbnails button,
+.path-dot {
+  touch-action: manipulation;
+}
+
+/* Botones principales y secundarios */
+.button {
+  transition:
+    transform 0.26s var(--ease-spring),
+    box-shadow 0.26s var(--ease-fluid),
+    background-color 0.22s var(--ease-fluid),
+    border-color 0.22s var(--ease-fluid),
+    color 0.22s var(--ease-fluid),
+    opacity 0.2s ease;
+  will-change: transform;
+}
+
+.button svg,
+.text-link svg,
+.modal-form-link svg {
+  transition: transform 0.24s var(--ease-fluid);
+}
+
+@media (hover: hover) {
+  .button:not(.text):not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  .primary:not(:disabled):hover,
+  .whatsapp:not(:disabled):hover {
+    background: #1f1f1d;
+    box-shadow: 0 12px 26px -12px #00000070;
+  }
+
+  .secondary:not(:disabled):hover,
+  .gold:not(:disabled):hover {
+    box-shadow: 0 10px 22px -14px #00000033;
+  }
+
+  .outline-light:not(:disabled):hover {
+    background: #ffffff17;
+    border-color: #9e978b;
+  }
+
+  .button.text:hover svg,
+  .text-link:hover svg,
+  .modal-form-link:hover svg {
+    transform: translateX(3.5px);
+  }
+}
+
+.button:not(.text):not(:disabled):is(:active, .is-pressed) {
+  box-shadow: 0 3px 10px -6px #00000045;
+  transform: translateY(0) scale(0.966);
+  transition-duration: 0.12s;
+  transition-timing-function: var(--ease-press);
+}
+
+.button.text:is(:active, .is-pressed),
+.text-link:is(:active, .is-pressed),
+.alternative:is(:active, .is-pressed),
+.modal-form-link:is(:active, .is-pressed) {
+  opacity: 0.76;
+  transform: scale(0.978);
+  transition:
+    transform 0.12s var(--ease-press),
+    opacity 0.12s ease;
+}
+
+/* Botón flotante de WhatsApp y controles compactos */
+.floating-whatsapp {
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.26s var(--ease-fluid),
+    background-color 0.22s var(--ease-fluid),
+    border-color 0.22s var(--ease-fluid);
+}
+
+@media (hover: hover) {
+  .floating-whatsapp:hover {
+    background: #1f1f1d;
+    box-shadow: 0 14px 30px -10px #00000059;
+    transform: translateY(-2.5px) scale(1.015);
+  }
+}
+
+.floating-whatsapp:is(:active, .is-pressed) {
+  box-shadow: 0 4px 12px -4px #00000045;
+  transform: translateY(0) scale(0.945);
+  transition-duration: 0.12s;
+  transition-timing-function: var(--ease-press);
+}
+
+.mobile-toggle,
+.close,
+.thumbnails button {
+  border-radius: 10px;
+  transition:
+    transform 0.24s var(--ease-spring),
+    background-color 0.2s var(--ease-fluid),
+    border-color 0.2s var(--ease-fluid);
+}
+
+@media (hover: hover) {
+  .mobile-toggle:hover,
+  .close:hover {
+    background: var(--soft);
+  }
+}
+
+.mobile-toggle:is(:active, .is-pressed),
+.close:is(:active, .is-pressed) {
+  transform: scale(0.92);
+  transition-duration: 0.12s;
+  transition-timing-function: var(--ease-press);
+}
+
+.thumbnails button:is(:active, .is-pressed) {
+  transform: scale(0.95);
+  transition-duration: 0.12s;
+}
+
+.path-dot {
+  transition:
+    width 0.36s var(--ease-fluid),
+    background-color 0.25s ease,
+    transform 0.22s var(--ease-spring);
+}
+
+.path-dot:is(:active, .is-pressed) {
+  transform: scale(0.86);
+  transition-duration: 0.11s;
+}
+
+/* Opciones de cotización en modal */
+.quote-choices button {
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.22s var(--ease-fluid),
+    border-color 0.22s var(--ease-fluid),
+    box-shadow 0.22s var(--ease-fluid),
+    color 0.22s var(--ease-fluid);
+}
+
+@media (hover: hover) {
+  .quote-choices button:not(.selected):hover {
+    background: #faf8f4;
+    border-color: #cfc6b6;
+    transform: translateY(-1.5px);
+  }
+}
+
+.quote-choices button:is(:active, .is-pressed) {
+  transform: scale(0.982);
+  transition-duration: 0.12s;
+  transition-timing-function: var(--ease-press);
+}
+
+/* Tarjetas interactivas (Bento, Servicios, Máquinas, Galería y Caminos) */
+a.bento-card,
+.service-card,
+.machine-card,
+.gallery-item {
+  transition:
+    transform 0.28s var(--ease-fluid),
+    box-shadow 0.28s var(--ease-fluid),
+    border-color 0.24s ease;
+}
+
+a.bento-card:is(:active, .is-pressed),
+.service-card:is(:active, .is-pressed),
+.machine-card:is(:active, .is-pressed),
+.gallery-item:is(:active, .is-pressed) {
+  transform: scale(0.984);
+  transition-duration: 0.13s;
+  transition-timing-function: var(--ease-press);
+}
+
+@media (width > 760px) {
+  a.path-card {
+    transition:
+      transform 0.28s var(--ease-fluid),
+      box-shadow 0.28s var(--ease-fluid),
+      border-color 0.24s ease;
+  }
+
+  a.path-card:is(:active, .is-pressed) {
+    transform: scale(0.982);
+    transition-duration: 0.13s;
+    transition-timing-function: var(--ease-press);
+  }
+}
+
+@media (width <= 760px) {
+  .path-grid.is-carousel > a.path-card.is-active:is(:active, .is-pressed) {
+    transform: scale(0.976);
+    transition-duration: 0.13s;
+    transition-timing-function: var(--ease-press);
+  }
+}
+
+/* Navegación, submenús desplegables y chevrons */
+.desktop-nav > a:not(.button) {
+  position: relative;
+  transition:
+    color 0.2s ease,
+    transform 0.22s var(--ease-spring);
+}
+
+.desktop-nav > a:not(.button):not(.active)::after {
+  background: #0b0b0b;
+  bottom: 8px;
+  content: "";
+  height: 1.5px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s var(--ease-fluid);
+}
+
+@media (hover: hover) {
+  .desktop-nav > a:not(.button):not(.active):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.desktop-nav > a:not(.button):is(:active, .is-pressed),
+.nav-drop > button:is(:active, .is-pressed) {
+  transform: scale(0.968);
+  transition-duration: 0.11s;
+}
+
+.nav-drop > button svg {
+  transition: transform 0.24s var(--ease-fluid);
+}
+
+.nav-drop > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+@keyframes costuramaDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes costuramaMobileDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown:not([hidden]) {
+  animation: costuramaDropIn 0.22s var(--ease-fluid);
+  transform-origin: top left;
+}
+
+.mobile-nav .dropdown:not([hidden]) {
+  animation: costuramaMobileDropIn 0.2s var(--ease-fluid);
+}
+
+.dropdown a,
+.dropdown > button,
+.mobile-nav > a:not(.button) {
+  border-radius: 8px;
+  transition:
+    background-color 0.18s var(--ease-fluid),
+    color 0.18s ease,
+    transform 0.2s var(--ease-spring);
+}
+
+.dropdown a:is(:active, .is-pressed),
+.dropdown > button:is(:active, .is-pressed),
+.mobile-nav > a:not(.button):is(:active, .is-pressed) {
+  transform: scale(0.984);
+  transition-duration: 0.11s;
+}
+
+/* Entrada y salida fluida de ventanas modales */
+@keyframes costuramaBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes costuramaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  animation: costuramaBackdropIn 0.2s var(--ease-fluid);
+}
+
+.modal {
+  animation: costuramaModalIn 0.26s var(--ease-fluid);
+}
+
+.modal-backdrop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease-fluid);
+}
+
+.modal-backdrop.is-closing .modal {
+  opacity: 0;
+  transform: translateY(6px) scale(0.982);
+  transition:
+    opacity 0.18s var(--ease-fluid),
+    transform 0.18s var(--ease-fluid);
+}
+
+/* Acordeones de preguntas frecuentes */
+@keyframes costuramaFaqOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq summary {
+  transition:
+    color 0.2s ease,
+    opacity 0.15s ease;
+}
+
+@media (hover: hover) {
+  .faq summary:hover {
+    color: #4a453d;
+  }
+}
+
+.faq summary:is(:active, .is-pressed) {
+  opacity: 0.72;
+}
+
+.faq summary svg {
+  transition: transform 0.26s var(--ease-fluid);
+}
+
+.faq details[open] p {
+  animation: costuramaFaqOpen 0.24s var(--ease-fluid);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .path-grid > *,
   .path-dot,
   .bento-card,
-  .bento-media img {
-    transition: none;
+  .bento-media img,
+  .button,
+  .button svg,
+  .text-link svg,
+  .modal-form-link svg,
+  .floating-whatsapp,
+  .mobile-toggle,
+  .close,
+  .thumbnails button,
+  .quote-choices button,
+  a.path-card,
+  .service-card,
+  .machine-card,
+  .gallery-item,
+  .desktop-nav > a:not(.button),
+  .desktop-nav > a:not(.button)::after,
+  .nav-drop > button svg,
+  .dropdown a,
+  .dropdown > button,
+  .faq summary,
+  .faq summary svg,
+  .modal-backdrop.is-closing,
+  .modal-backdrop.is-closing .modal {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dropdown:not([hidden]),
+  .mobile-nav .dropdown:not([hidden]),
+  .modal-backdrop,
+  .modal,
+  .faq details[open] p {
+    animation: none !important;
   }
 }

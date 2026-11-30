@@ -68,9 +68,10 @@
      fuera. Bloquea el scroll del fondo y devuelve el foco al cerrar.
      ------------------------------------------------------------------------ */
   var currentModal = null;
+  var reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function openModal(title, insertAfter, onClose) {
-    closeModal();
+    closeModal(true);
 
     var state = {
       previousFocus: document.activeElement,
@@ -132,15 +133,24 @@
     }
   }
 
-  function closeModal() {
+  function closeModal(immediate) {
     if (!currentModal) { return; }
     var state = currentModal;
     currentModal = null;
-    state.backdrop.remove();
     document.removeEventListener('keydown', state.onKeydown);
     document.body.style.overflow = state.previousOverflow;
     if (state.previousFocus && state.previousFocus.focus) { state.previousFocus.focus(); }
     if (state.onClose) { state.onClose(); }
+    if (immediate || reduceMotion) {
+      state.backdrop.remove();
+    } else {
+      state.backdrop.classList.add('is-closing');
+      window.setTimeout(function () {
+        if (state.backdrop && state.backdrop.parentNode) {
+          state.backdrop.remove();
+        }
+      }, 185);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -224,7 +234,7 @@
       quoteChoice = index;
       for (var j = 0; j < buttons.length; j++) {
         var isSelected = (j === index);
-        buttons[j].className = isSelected ? 'selected' : '';
+        buttons[j].classList.toggle('selected', isSelected);
         buttons[j].setAttribute('aria-pressed', isSelected ? 'true' : 'false');
         var oldCheck = buttons[j].querySelector('svg:last-child');
         var hasCheck = buttons[j].querySelectorAll('svg').length > 1;
@@ -241,7 +251,7 @@
     }
 
     modal.querySelector('.whatsapp').addEventListener('click', function () {
-      closeModal();
+      closeModal(true);
       openMessage('Hola, Costurama. Necesito cotizar: ' + QUOTE_OPTIONS[quoteChoice].label.toLowerCase() + '.');
     });
     formLink.addEventListener('click', closeModal);
@@ -432,10 +442,7 @@
 
     function snapTargetFor(index) {
       var card = pathCards[index];
-      if (!card || index <= 0) { return 0; }
-      if (index >= pathCards.length - 1) {
-        return Math.max(0, pathGrid.scrollWidth - pathGrid.clientWidth);
-      }
+      if (!card) { return 0; }
       return Math.max(0, card.offsetLeft - (pathGrid.clientWidth - card.offsetWidth) / 2);
     }
 
@@ -455,6 +462,20 @@
       pathGrid.scrollTo({ left: snapTargetFor(index), behavior: 'smooth' });
     }
 
+    function syncCarouselState() {
+      var currentLeft = pathGrid.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < pathCards.length; i++) {
+        var dist = Math.abs(currentLeft - snapTargetFor(i));
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      if (best !== activeSlide) { applySlideState(best); }
+    }
+
     applySlideState(0);
 
     pathGrid.addEventListener('scroll', function () {
@@ -462,19 +483,10 @@
       rafPending = true;
       window.requestAnimationFrame(function () {
         rafPending = false;
-        var currentLeft = pathGrid.scrollLeft;
-        var best = 0;
-        var bestDist = Infinity;
-        for (var i = 0; i < pathCards.length; i++) {
-          var dist = Math.abs(currentLeft - snapTargetFor(i));
-          if (dist < bestDist) {
-            bestDist = dist;
-            best = i;
-          }
-        }
-        if (best !== activeSlide) { applySlideState(best); }
+        syncCarouselState();
       });
     }, { passive: true });
+    pathGrid.addEventListener('scrollend', syncCarouselState, { passive: true });
 
     for (var d = 0; d < pathDots.length; d++) {
       pathDots[d].addEventListener('click', function () {
@@ -492,6 +504,59 @@
         });
       })(c);
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     12C. RESPUESTA TÁCTIL FLUIDA EN BOTONES E INTERACCIONES
+     Garantiza una compresión sutil y perceptible incluso en toques rápidos,
+     cancelándose de inmediato si el usuario desliza la pantalla.
+     ------------------------------------------------------------------------ */
+  var PRESS_SELECTOR = '.button, .floating-whatsapp, .text-link, a.bento-card, a.path-card, ' +
+    '.service-card, .machine-card, .gallery-item, .quote-choices button, .faq summary, ' +
+    '.nav-drop > button, .dropdown a, .dropdown > button, .desktop-nav > a:not(.button), ' +
+    '.mobile-nav > a:not(.button), .mobile-toggle, .close, .thumbnails button, .path-dot, ' +
+    '.alternative, .modal-form-link';
+  var activePress = null;
+
+  function clearPressed(immediate) {
+    if (!activePress) { return; }
+    var item = activePress;
+    activePress = null;
+    if (immediate) {
+      window.clearTimeout(item.timer);
+      item.el.classList.remove('is-pressed');
+      return;
+    }
+    var elapsed = Date.now() - item.start;
+    var wait = Math.max(0, 140 - elapsed);
+    item.timer = window.setTimeout(function () {
+      item.el.classList.remove('is-pressed');
+    }, wait);
+  }
+
+  if (!reduceMotion && window.PointerEvent) {
+    document.addEventListener('pointerdown', function (ev) {
+      if (ev.button && ev.button !== 0) { return; }
+      var el = ev.target && ev.target.closest ? ev.target.closest(PRESS_SELECTOR) : null;
+      if (!el || el.disabled) { return; }
+      if (activePress && activePress.el !== el) { clearPressed(true); }
+      el.classList.add('is-pressed');
+      activePress = { el: el, x: ev.clientX, y: ev.clientY, start: Date.now(), timer: 0 };
+    }, { passive: true });
+
+    document.addEventListener('pointermove', function (ev) {
+      if (!activePress) { return; }
+      if (Math.abs(ev.clientX - activePress.x) > 8 || Math.abs(ev.clientY - activePress.y) > 8) {
+        clearPressed(true);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerup', function () { clearPressed(false); }, { passive: true });
+    document.addEventListener('pointercancel', function () { clearPressed(true); }, { passive: true });
+    window.addEventListener('pageshow', function () {
+      var stuck = document.querySelectorAll('.is-pressed');
+      for (var s = 0; s < stuck.length; s++) { stuck[s].classList.remove('is-pressed'); }
+    });
   }
 
   /* ------------------------------------------------------------------------
