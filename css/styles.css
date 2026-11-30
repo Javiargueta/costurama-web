@@ -2405,43 +2405,80 @@ a.bento-card:is(:active, .is-pressed),
   transition-duration: 0.11s;
 }
 
+.navbar {
+  transition:
+    box-shadow 0.28s var(--ease-fluid),
+    border-color 0.28s var(--ease-fluid),
+    background-color 0.28s var(--ease-fluid);
+}
+
+.navbar.is-scrolled {
+  border-bottom-color: #e2dbd0;
+  box-shadow: 0 12px 30px -24px #00000033;
+}
+
+/* Transición fluida del botón hamburguesa (☰ <-> ✕) */
+.mobile-toggle svg path {
+  transform-box: view-box;
+  transition:
+    transform 0.26s var(--ease-fluid),
+    opacity 0.2s var(--ease-fluid);
+}
+
+.mobile-toggle svg path:nth-child(1) {
+  transform-origin: 12px 5px;
+}
+
+.mobile-toggle svg path:nth-child(2) {
+  transform-origin: 12px 12px;
+}
+
+.mobile-toggle svg path:nth-child(3) {
+  transform-origin: 12px 19px;
+}
+
+.mobile-toggle[aria-expanded="true"] svg path:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle[aria-expanded="true"] svg path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.35);
+}
+
+.mobile-toggle[aria-expanded="true"] svg path:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .nav-drop > button svg {
-  transition: transform 0.24s var(--ease-fluid);
+  transition: transform 0.26s var(--ease-fluid);
 }
 
 .nav-drop > button[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
-@keyframes costuramaDropIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes costuramaMobileDropIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.dropdown:not([hidden]) {
-  animation: costuramaDropIn 0.22s var(--ease-fluid);
+/* Submenús desplegables: entrada y salida simétricas estilo modal */
+.desktop-nav .dropdown {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.975);
   transform-origin: top left;
+  transition:
+    opacity 0.22s var(--ease-fluid),
+    transform 0.25s var(--ease-fluid);
+  will-change: opacity, transform;
 }
 
-.mobile-nav .dropdown:not([hidden]) {
-  animation: costuramaMobileDropIn 0.2s var(--ease-fluid);
+.desktop-nav .dropdown.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-nav .dropdown {
+  overflow: hidden;
+  transform-origin: top center;
 }
 
 .dropdown a,
@@ -2461,13 +2498,22 @@ a.bento-card:is(:active, .is-pressed),
   transition-duration: 0.11s;
 }
 
-/* Entrada y salida fluida de ventanas modales */
+/* Entrada y salida simétricas de ventanas modales */
 @keyframes costuramaBackdropIn {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes costuramaBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -2482,40 +2528,62 @@ a.bento-card:is(:active, .is-pressed),
   }
 }
 
+@keyframes costuramaModalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+}
+
 .modal-backdrop {
-  animation: costuramaBackdropIn 0.2s var(--ease-fluid);
+  animation: costuramaBackdropIn 0.22s var(--ease-fluid) both;
 }
 
 .modal {
-  animation: costuramaModalIn 0.26s var(--ease-fluid);
+  animation: costuramaModalIn 0.26s var(--ease-fluid) both;
 }
 
 .modal-backdrop.is-closing {
-  opacity: 0;
+  animation: costuramaBackdropOut 0.22s var(--ease-fluid) forwards;
   pointer-events: none;
-  transition: opacity 0.18s var(--ease-fluid);
 }
 
 .modal-backdrop.is-closing .modal {
-  opacity: 0;
-  transform: translateY(6px) scale(0.982);
-  transition:
-    opacity 0.18s var(--ease-fluid),
-    transform 0.18s var(--ease-fluid);
+  animation: costuramaModalOut 0.23s var(--ease-fluid) forwards;
 }
 
-/* Acordeones de preguntas frecuentes */
-@keyframes costuramaFaqOpen {
+/* Transiciones suaves en galería modal, ángulos de máquinas y avisos */
+@keyframes costuramaSoftSwap {
   from {
-    opacity: 0;
-    transform: translateY(-4px);
+    opacity: 0.35;
+    transform: scale(0.988);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
   }
 }
 
+.modal .photo img.is-swapping {
+  animation: costuramaSoftSwap 0.24s var(--ease-fluid);
+}
+
+.machine-large .machine-photo,
+.machine-large svg {
+  transition: transform 0.3s var(--ease-fluid);
+}
+
+.form-feedback,
+.empty:not([hidden]),
+.machines-grid .machine-card:not([hidden]) {
+  animation: costuramaModalIn 0.26s var(--ease-fluid);
+}
+
+/* Acordeones de preguntas frecuentes: expansión y contracción fluidas */
 .faq summary {
   transition:
     color 0.2s ease,
@@ -2536,8 +2604,37 @@ a.bento-card:is(:active, .is-pressed),
   transition: transform 0.26s var(--ease-fluid);
 }
 
-.faq details[open] p {
-  animation: costuramaFaqOpen 0.24s var(--ease-fluid);
+.faq details.is-closing summary svg {
+  transform: rotate(0deg);
+}
+
+.faq details p {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.22s var(--ease-fluid),
+    transform 0.24s var(--ease-fluid);
+}
+
+.faq details.is-opening p,
+.faq details.is-closing p {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* Aparición sutil al hacer scroll (solo elementos bajo el pliegue inicial) */
+.will-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.42s var(--ease-fluid),
+    transform 0.42s var(--ease-fluid);
+  will-change: opacity, transform;
+}
+
+.will-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2551,6 +2648,7 @@ a.bento-card:is(:active, .is-pressed),
   .modal-form-link svg,
   .floating-whatsapp,
   .mobile-toggle,
+  .mobile-toggle svg path,
   .close,
   .thumbnails button,
   .quote-choices button,
@@ -2561,21 +2659,31 @@ a.bento-card:is(:active, .is-pressed),
   .desktop-nav > a:not(.button),
   .desktop-nav > a:not(.button)::after,
   .nav-drop > button svg,
+  .desktop-nav .dropdown,
   .dropdown a,
   .dropdown > button,
   .faq summary,
   .faq summary svg,
-  .modal-backdrop.is-closing,
-  .modal-backdrop.is-closing .modal {
+  .faq details p,
+  .navbar,
+  .will-reveal {
     animation: none !important;
     transition: none !important;
   }
 
-  .dropdown:not([hidden]),
-  .mobile-nav .dropdown:not([hidden]),
+  .will-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .modal-backdrop,
   .modal,
-  .faq details[open] p {
+  .modal-backdrop.is-closing,
+  .modal-backdrop.is-closing .modal,
+  .modal .photo img.is-swapping,
+  .form-feedback,
+  .empty:not([hidden]),
+  .machines-grid .machine-card:not([hidden]) {
     animation: none !important;
   }
 }

@@ -141,7 +141,7 @@
     document.body.style.overflow = state.previousOverflow;
     if (state.previousFocus && state.previousFocus.focus) { state.previousFocus.focus(); }
     if (state.onClose) { state.onClose(); }
-    if (immediate || reduceMotion) {
+    if (immediate === true || reduceMotion) {
       state.backdrop.remove();
     } else {
       state.backdrop.classList.add('is-closing');
@@ -149,23 +149,133 @@
         if (state.backdrop && state.backdrop.parentNode) {
           state.backdrop.remove();
         }
-      }, 185);
+      }, 240);
     }
   }
 
   /* ------------------------------------------------------------------------
-     4. MENÚ: submenús y menú del celular
+     4. MENÚ: submenús y menú del celular (apertura y contracción fluidas)
      ------------------------------------------------------------------------ */
   var openDrop = '';
   var mobileToggle = document.querySelector('.mobile-toggle');
 
-  // Muestra solo el submenú abierto (en el menú de escritorio y en el del celular).
+  function animateMobileSubmenu(dropEl, isOpen) {
+    if (Boolean(dropEl._wantOpen) === isOpen) { return; }
+    dropEl._wantOpen = isOpen;
+    window.clearTimeout(dropEl._closeTimer);
+
+    if (reduceMotion) {
+      dropEl.hidden = !isOpen;
+      dropEl.style.cssText = '';
+      return;
+    }
+
+    if (isOpen) {
+      var startH = dropEl.hidden ? 0 : dropEl.offsetHeight;
+      dropEl.hidden = false;
+      dropEl.style.transition = 'none';
+      dropEl.style.height = 'auto';
+      dropEl.style.paddingTop = '';
+      dropEl.style.paddingBottom = '';
+      dropEl.style.marginTop = '';
+      dropEl.style.borderColor = '';
+      var targetH = dropEl.offsetHeight;
+
+      dropEl.style.overflow = 'hidden';
+      dropEl.style.height = startH + 'px';
+      if (startH === 0) {
+        dropEl.style.opacity = '0';
+        dropEl.style.paddingTop = '0px';
+        dropEl.style.paddingBottom = '0px';
+        dropEl.style.marginTop = '0px';
+        dropEl.style.borderColor = 'transparent';
+      }
+      void dropEl.offsetHeight;
+
+      dropEl.style.transition =
+        'height 0.26s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'padding 0.26s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'margin-top 0.26s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'border-color 0.22s ease';
+      dropEl.style.height = targetH + 'px';
+      dropEl.style.opacity = '1';
+      dropEl.style.paddingTop = '';
+      dropEl.style.paddingBottom = '';
+      dropEl.style.marginTop = '';
+      dropEl.style.borderColor = '';
+
+      dropEl._closeTimer = window.setTimeout(function () {
+        dropEl.style.height = '';
+        dropEl.style.overflow = '';
+        dropEl.style.transition = '';
+      }, 270);
+    } else {
+      if (dropEl.hidden) { return; }
+      var currentH = dropEl.offsetHeight;
+      dropEl.style.transition = 'none';
+      dropEl.style.overflow = 'hidden';
+      dropEl.style.height = currentH + 'px';
+      void dropEl.offsetHeight;
+
+      dropEl.style.transition =
+        'height 0.23s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'opacity 0.19s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'padding 0.23s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'margin-top 0.23s cubic-bezier(0.22, 1, 0.36, 1), ' +
+        'border-color 0.19s ease';
+      dropEl.style.height = '0px';
+      dropEl.style.opacity = '0';
+      dropEl.style.paddingTop = '0px';
+      dropEl.style.paddingBottom = '0px';
+      dropEl.style.marginTop = '0px';
+      dropEl.style.borderColor = 'transparent';
+
+      dropEl._closeTimer = window.setTimeout(function () {
+        dropEl.hidden = true;
+        dropEl.style.cssText = '';
+      }, 240);
+    }
+  }
+
+  function animateDesktopSubmenu(dropEl, isOpen) {
+    window.clearTimeout(dropEl._closeTimer);
+    if (reduceMotion) {
+      dropEl.classList.toggle('is-open', isOpen);
+      dropEl.hidden = !isOpen;
+      return;
+    }
+
+    if (isOpen) {
+      if (dropEl.hidden) {
+        dropEl.hidden = false;
+        dropEl.classList.remove('is-open');
+        void dropEl.offsetWidth;
+      }
+      dropEl.classList.add('is-open');
+    } else if (!dropEl.hidden) {
+      dropEl.classList.remove('is-open');
+      dropEl._closeTimer = window.setTimeout(function () {
+        if (!dropEl.classList.contains('is-open')) {
+          dropEl.hidden = true;
+        }
+      }, 245);
+    }
+  }
+
+  // Muestra o contrae con fluidez los submenús (en escritorio y en celular).
   function renderDrops() {
     var drops = document.querySelectorAll('.nav-drop');
     for (var i = 0; i < drops.length; i++) {
       var isOpen = drops[i].getAttribute('data-drop') === openDrop;
-      drops[i].querySelector('button').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      drops[i].querySelector('.dropdown').hidden = !isOpen;
+      var btn = drops[i].querySelector('button');
+      var dropEl = drops[i].querySelector('.dropdown');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (drops[i].closest('.mobile-nav')) {
+        animateMobileSubmenu(dropEl, isOpen);
+      } else {
+        animateDesktopSubmenu(dropEl, isOpen);
+      }
     }
   }
 
@@ -175,22 +285,39 @@
   }
 
   function setToggleState(isOpen) {
+    if (!mobileToggle) { return; }
     mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    mobileToggle.innerHTML = icon(isOpen ? 'x' : 'menu', 24);
+    mobileToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
   }
 
   function openMobileMenu() {
+    openDrop = '';
     var modal = openModal('¿Qué necesitas?', document.querySelector('.navbar'), function () {
+      openDrop = '';
       setToggleState(false);
     });
     var nav = document.createElement('nav');
     nav.className = 'mobile-nav';
     nav.setAttribute('aria-label', 'Navegación móvil');
     nav.innerHTML = document.querySelector('.desktop-nav').innerHTML;
+    var mobileDrops = nav.querySelectorAll('.dropdown');
+    for (var m = 0; m < mobileDrops.length; m++) {
+      mobileDrops[m].hidden = true;
+      mobileDrops[m].classList.remove('is-open');
+      mobileDrops[m].style.cssText = '';
+      mobileDrops[m]._wantOpen = false;
+    }
     modal.appendChild(nav);
     setToggleState(true);
     renderDrops();
   }
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && openDrop && !currentModal) {
+      openDrop = '';
+      renderDrops();
+    }
+  });
 
   if (mobileToggle) {
     mobileToggle.addEventListener('click', function () {
@@ -251,10 +378,10 @@
     }
 
     modal.querySelector('.whatsapp').addEventListener('click', function () {
-      closeModal(true);
+      closeModal(!WHATSAPP_NUMBER);
       openMessage('Hola, Costurama. Necesito cotizar: ' + QUOTE_OPTIONS[quoteChoice].label.toLowerCase() + '.');
     });
-    formLink.addEventListener('click', closeModal);
+    formLink.addEventListener('click', function () { closeModal(); });
   }
 
   /* ------------------------------------------------------------------------
@@ -349,16 +476,21 @@
     var photo = modal.querySelector('.photo img');
     var heading = modal.querySelector('h2');
 
-    function show(i) {
+    function show(i, animate) {
       index = (i + total) % total;
+      if (animate && !reduceMotion) {
+        photo.classList.remove('is-swapping');
+        void photo.offsetWidth;
+        photo.classList.add('is-swapping');
+      }
       photo.setAttribute('src', images[index].getAttribute('src'));
       heading.textContent = titleFor(index);
       modal.setAttribute('aria-label', titleFor(index));
     }
-    show(index);
+    show(index, false);
 
-    modal.querySelector('.button.secondary').addEventListener('click', function () { show(index - 1); });
-    modal.querySelector('.button.primary').addEventListener('click', function () { show(index + 1); });
+    modal.querySelector('.button.secondary').addEventListener('click', function () { show(index - 1, true); });
+    modal.querySelector('.button.primary').addEventListener('click', function () { show(index + 1, true); });
   }
 
   /* ------------------------------------------------------------------------
@@ -560,6 +692,297 @@
   }
 
   /* ------------------------------------------------------------------------
+     12D. ACORDEONES FAQ FLUIDOS + SCROLL SUTIL Y APARICIONES DE SECCIÓN
+     ------------------------------------------------------------------------ */
+  var faqItems = document.querySelectorAll('.faq details');
+  for (var q = 0; q < faqItems.length; q++) {
+    (function (details) {
+      var summary = details.querySelector('summary');
+      if (!summary) { return; }
+      summary.addEventListener('click', function (ev) {
+        if (reduceMotion) { return; }
+        ev.preventDefault();
+        window.clearTimeout(details._faqTimer);
+
+        if (details.open && !details.classList.contains('is-closing')) {
+          var startCloseH = details.offsetHeight;
+          var endCloseH = summary.offsetHeight;
+          details.classList.remove('is-opening');
+          details.style.transition = 'none';
+          details.style.overflow = 'hidden';
+          details.style.height = startCloseH + 'px';
+          void details.offsetHeight;
+
+          details.classList.add('is-closing');
+          details.style.transition = 'height 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+          details.style.height = endCloseH + 'px';
+
+          details._faqTimer = window.setTimeout(function () {
+            details.open = false;
+            details.classList.remove('is-closing');
+            details.style.cssText = '';
+          }, 250);
+        } else {
+          var startOpenH = details.offsetHeight || summary.offsetHeight;
+          details.classList.remove('is-closing');
+          details.classList.add('is-opening');
+          details.open = true;
+          details.style.transition = 'none';
+          details.style.height = 'auto';
+          var endOpenH = details.offsetHeight;
+
+          details.style.overflow = 'hidden';
+          details.style.height = startOpenH + 'px';
+          void details.offsetHeight;
+
+          details.classList.remove('is-opening');
+          details.style.transition = 'height 0.26s cubic-bezier(0.22, 1, 0.36, 1)';
+          details.style.height = endOpenH + 'px';
+
+          details._faqTimer = window.setTimeout(function () {
+            details.style.cssText = '';
+          }, 270);
+        }
+      });
+    })(faqItems[q]);
+  }
+
+  // Sombra sutil en la barra superior al desplazarse
+  var navbarEl = document.querySelector('.navbar');
+  function syncNavbarScroll() {
+    if (!navbarEl) { return; }
+    navbarEl.classList.toggle('is-scrolled', window.scrollY > 10);
+  }
+  syncNavbarScroll();
+  window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+
+  // Scroll sutil y sedoso: suavizado ligero en rueda de ratón y anclas internas
+  var wheelRaf = 0;
+  var anchorRaf = 0;
+  var wheelTargetY = 0;
+  var wheelCurrentY = 0;
+  var wheelLastTime = 0;
+
+  function cancelSmoothScroll() {
+    if (wheelRaf) {
+      window.cancelAnimationFrame(wheelRaf);
+      wheelRaf = 0;
+    }
+    if (anchorRaf) {
+      window.cancelAnimationFrame(anchorRaf);
+      anchorRaf = 0;
+    }
+  }
+
+  function hasScrollableParent(node) {
+    var cur = node && node.nodeType === 1 ? node : (node ? node.parentElement : null);
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      if (cur.tagName === 'TEXTAREA' || cur.tagName === 'SELECT') { return true; }
+      var style = window.getComputedStyle(cur);
+      var oy = style.overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && cur.scrollHeight > cur.clientHeight + 1) {
+        return true;
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  if (!reduceMotion) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    var isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+    if (!isCoarsePointer) {
+      window.addEventListener('wheel', function (ev) {
+        if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) { return; }
+        if (currentModal || document.body.style.overflow === 'hidden') { return; }
+        if (hasScrollableParent(ev.target)) { return; }
+
+        // No interceptar trackpads (tienen deltaX o pasos finos continuos)
+        if (Math.abs(ev.deltaX) > 0) {
+          cancelSmoothScroll();
+          return;
+        }
+        var deltaPx = ev.deltaY;
+        if (ev.deltaMode === 1) {
+          deltaPx = ev.deltaY * 36;
+        } else if (ev.deltaMode === 2) {
+          deltaPx = ev.deltaY * window.innerHeight * 0.85;
+        } else if (Math.abs(deltaPx) < 42) {
+          cancelSmoothScroll();
+          return;
+        }
+
+        ev.preventDefault();
+        if (anchorRaf) {
+          window.cancelAnimationFrame(anchorRaf);
+          anchorRaf = 0;
+        }
+
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (!wheelRaf) {
+          wheelCurrentY = window.scrollY;
+          wheelTargetY = window.scrollY;
+          wheelLastTime = performance.now();
+        } else if (Math.abs(window.scrollY - wheelCurrentY) > 6) {
+          wheelCurrentY = window.scrollY;
+          wheelTargetY = window.scrollY;
+        }
+
+        wheelTargetY = Math.max(0, Math.min(maxScroll, wheelTargetY + deltaPx * 0.92));
+
+        if (!wheelRaf) {
+          wheelRaf = window.requestAnimationFrame(function stepWheel(now) {
+            var dt = Math.min(0.05, Math.max(0.004, (now - wheelLastTime) / 1000));
+            wheelLastTime = now;
+            var factor = 1 - Math.pow(0.0005, dt);
+            wheelCurrentY += (wheelTargetY - wheelCurrentY) * factor;
+
+            if (Math.abs(wheelTargetY - wheelCurrentY) < 0.45) {
+              window.scrollTo(0, Math.round(wheelTargetY));
+              wheelRaf = 0;
+              return;
+            }
+            window.scrollTo(0, wheelCurrentY);
+            wheelRaf = window.requestAnimationFrame(stepWheel);
+          });
+        }
+      }, { passive: false });
+
+      window.addEventListener('keydown', function (ev) {
+        if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(ev.key)) {
+          cancelSmoothScroll();
+        }
+      }, { passive: true });
+      window.addEventListener('mousedown', cancelSmoothScroll, { passive: true });
+      window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
+    }
+  }
+
+  function resolveSamePageTarget(link) {
+    if (!link) { return null; }
+    var rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref === '#') { return null; }
+    var hashIndex = rawHref.indexOf('#');
+    if (hashIndex === -1) { return null; }
+    var pathPart = rawHref.slice(0, hashIndex);
+    var hash = rawHref.slice(hashIndex);
+    if (hash.length < 2) { return null; }
+
+    if (pathPart) {
+      try {
+        var targetUrl = new URL(rawHref, window.location.href);
+        var currentPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+        var linkPath = targetUrl.pathname.replace(/\/index\.html$/i, '/');
+        if (currentPath !== linkPath || targetUrl.origin !== window.location.origin) {
+          return null;
+        }
+      } catch (e) {
+        return null;
+      }
+    }
+    var id = decodeURIComponent(hash.slice(1));
+    return { element: document.getElementById(id), hash: hash };
+  }
+
+  var revealObserver = null;
+
+  function triggerReveal(el) {
+    if (!el || !el.classList.contains('will-reveal') || el.classList.contains('is-revealed')) { return; }
+    if (revealObserver) { revealObserver.unobserve(el); }
+    el.classList.add('is-revealed');
+    var delayMs = parseFloat(el.style.transitionDelay || '0') * 1000;
+    window.setTimeout(function () {
+      el.classList.remove('will-reveal', 'is-revealed');
+      el.style.transitionDelay = '';
+    }, 460 + delayMs);
+  }
+
+  function smoothScrollToElement(targetEl, hash) {
+    if (!targetEl) { return false; }
+    cancelSmoothScroll();
+    var margin = parseFloat(window.getComputedStyle(targetEl).scrollMarginTop) ||
+      ((navbarEl ? navbarEl.offsetHeight : 84) + 8);
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var startY = window.scrollY;
+    var destY = Math.max(0, Math.min(maxScroll, targetEl.getBoundingClientRect().top + startY - margin));
+
+    // Revela de inmediato los elementos de la sección destino al navegar por ancla
+    var pendingReveals = document.querySelectorAll('.will-reveal');
+    for (var p = 0; p < pendingReveals.length; p++) {
+      var itemTop = pendingReveals[p].getBoundingClientRect().top + startY;
+      if (itemTop <= destY + window.innerHeight) {
+        triggerReveal(pendingReveals[p]);
+      }
+    }
+
+    if (history.pushState && hash) {
+      try { history.pushState(null, '', hash); } catch (e) {}
+    }
+
+    if (reduceMotion || Math.abs(destY - startY) < 2) {
+      window.scrollTo(0, destY);
+      return true;
+    }
+
+    var duration = Math.min(540, Math.max(300, Math.abs(destY - startY) * 0.25));
+    var startTime = performance.now();
+
+    anchorRaf = window.requestAnimationFrame(function stepAnchor(now) {
+      var elapsed = Math.max(0, now - startTime);
+      var t = Math.min(1, elapsed / duration);
+      var eased = 1 - Math.pow(1 - t, 4);
+      window.scrollTo(0, startY + (destY - startY) * eased);
+      if (t < 1) {
+        anchorRaf = window.requestAnimationFrame(stepAnchor);
+      } else {
+        anchorRaf = 0;
+      }
+    });
+    return true;
+  }
+
+  // Aparición sutil tipo modal en bloques situados debajo de la vista inicial
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealSelector = '.section-heading, .bento-card, .business-photo, .business-copy, ' +
+      '.gallery-title, .gallery-item, .trust > div, .closing, .includes > div, .process > div, ' +
+      '.technical-grid article, .machine-card, .faq > details, .form-section > div, ' +
+      '.form-section > form, .contact-whatsapp, .contact-details, .about-photos > *, ' +
+      '.availability-notice, .path-header' +
+      (window.innerWidth > 760 ? ', .path-grid > *' : '');
+
+    var candidates = document.querySelectorAll(revealSelector);
+    var viewportCutoff = window.innerHeight * 0.96;
+    revealObserver = new IntersectionObserver(function (entries) {
+      for (var r = 0; r < entries.length; r++) {
+        if (entries[r].isIntersecting) {
+          triggerReveal(entries[r].target);
+        }
+      }
+    }, { rootMargin: '0px 0px 32px 0px', threshold: 0.04 });
+
+    var lastParent = null;
+    var siblingIdx = 0;
+    for (var idx = 0; idx < candidates.length; idx++) {
+      var item = candidates[idx];
+      var rect = item.getBoundingClientRect();
+      if (rect.top <= viewportCutoff) { continue; }
+      if (item.parentNode !== lastParent) {
+        lastParent = item.parentNode;
+        siblingIdx = 0;
+      } else {
+        siblingIdx++;
+      }
+      var delay = Math.min(siblingIdx * 0.045, 0.18);
+      if (delay > 0) {
+        item.style.transitionDelay = delay.toFixed(3) + 's';
+      }
+      item.classList.add('will-reveal');
+      revealObserver.observe(item);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      13. CLICS DE TODA LA PÁGINA
      Un solo "escuchador" que reconoce a qué botón se le hizo clic.
        data-quote    → abre "¿Qué necesitas cotizar?"
@@ -577,6 +1000,11 @@
       openDrop = '';
       renderDrops();
       if (currentModal) { closeModal(); }
+      var navAnchor = resolveSamePageTarget(el);
+      if (navAnchor && navAnchor.element) {
+        event.preventDefault();
+        smoothScrollToElement(navAnchor.element, navAnchor.hash);
+      }
       return;
     }
 
@@ -585,12 +1013,23 @@
       renderDrops();
     }
 
+    el = target.closest('a[href*="#"]');
+    if (el) {
+      var pageAnchor = resolveSamePageTarget(el);
+      if (pageAnchor && pageAnchor.element) {
+        event.preventDefault();
+        smoothScrollToElement(pageAnchor.element, pageAnchor.hash);
+        return;
+      }
+    }
+
     el = target.closest('[data-quote]');
     if (el) { openQuote(); return; }
 
     el = target.closest('[data-consult]');
     if (el) {
       if (el.hasAttribute('data-close-menu')) { openDrop = ''; renderDrops(); }
+      if (currentModal && WHATSAPP_NUMBER) { closeModal(); }
       openMessage(el.getAttribute('data-consult'));
       return;
     }
