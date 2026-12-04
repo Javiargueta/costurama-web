@@ -1,0 +1,25 @@
+# Costurama HN
+
+> Sastrería y taller de costura en Siguatepeque, Comayagua, Honduras, con más de 35 años de oficio. Confeccionamos uniformes empresariales y escolares, ropa médica y prendas a la medida; hacemos arreglos de ropa y reparamos y restauramos máquinas de coser domésticas e industriales.
+
+- Dirección: Pasaje Sammy, detrás del Mercado San Pablo, Barrio El Centro, Siguatepeque, Comayagua, Honduras
+- Teléfono y WhatsApp: +504 9289-8429 / +504 9693-0338
+- Horario: lunes a viernes de 8:00 am a 5:00 pm; sábados de 8:00 am a 12:00 pm
+- Instagram: https://www.instagram.com/costuramahn/
+- Atendemos pedidos individuales y por volumen, en Siguatepeque y en toda Honduras. Cotizaciones por WhatsApp.
+
+## Servicios
+
+- [Uniformes empresariales](https://costuramahn.pages.dev/servicio-uniformes-empresariales.html): camisas ejecutivas, camisas tipo Columbia y pantalones cargo con logo bordado.
+- [Uniformes escolares](https://costuramahn.pages.dev/servicio-uniformes-escolares.html): camisas, cubayeras, faldas y pantalones para escuelas, colegios e institutos.
+- [Ropa médica](https://costuramahn.pages.dev/servicio-ropa-medica.html): scrubs, filipinas y gabachas para clínicas, hospitales y estudiantes.
+- [Prendas a la medida](https://costuramahn.pages.dev/servicio-prendas-personalizadas.html): camisas, pantalones de vestir y diseños desde cero.
+- [Arreglos de ropa](https://costuramahn.pages.dev/servicio-reparacion-y-ajuste.html): ruedos, entalles, cambio de zíper, botones y remiendos.
+- [Reparación de máquinas de coser](https://costuramahn.pages.dev/servicio-tecnico.html): mantenimiento, calibración y reparación de máquinas domésticas, rectas y overlock industriales.
+- [Restauración de máquinas de coser](https://costuramahn.pages.dev/servicio-restauracion-de-maquinas.html): máquinas antiguas, de pedal, domésticas e industriales.
+
+## Más información
+
+- [Nosotros](https://costuramahn.pages.dev/nosotros.html)
+- [Máquinas de coser](https://costuramahn.pages.dev/maquinas.html)
+- [Contacto y ubicación](https://costuramahn.pages.dev/contacto.html)
