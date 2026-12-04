@@ -10,16 +10,16 @@
 
 ## Servicios
 
-- [Uniformes empresariales](https://costuramahn.pages.dev/servicio-uniformes-empresariales.html): camisas ejecutivas, camisas tipo Columbia y pantalones cargo con logo bordado.
-- [Uniformes escolares](https://costuramahn.pages.dev/servicio-uniformes-escolares.html): camisas, cubayeras, faldas y pantalones para escuelas, colegios e institutos.
-- [Ropa médica](https://costuramahn.pages.dev/servicio-ropa-medica.html): scrubs, filipinas y gabachas para clínicas, hospitales y estudiantes.
-- [Prendas a la medida](https://costuramahn.pages.dev/servicio-prendas-personalizadas.html): camisas, pantalones de vestir y diseños desde cero.
-- [Arreglos de ropa](https://costuramahn.pages.dev/servicio-reparacion-y-ajuste.html): ruedos, entalles, cambio de zíper, botones y remiendos.
-- [Reparación de máquinas de coser](https://costuramahn.pages.dev/servicio-tecnico.html): mantenimiento, calibración y reparación de máquinas domésticas, rectas y overlock industriales.
-- [Restauración de máquinas de coser](https://costuramahn.pages.dev/servicio-restauracion-de-maquinas.html): máquinas antiguas, de pedal, domésticas e industriales.
+- [Uniformes empresariales](https://costuramahn.pages.dev/servicio-uniformes-empresariales): camisas ejecutivas, camisas tipo Columbia y pantalones cargo con logo bordado.
+- [Uniformes escolares](https://costuramahn.pages.dev/servicio-uniformes-escolares): camisas, cubayeras, faldas y pantalones para escuelas, colegios e institutos.
+- [Ropa médica](https://costuramahn.pages.dev/servicio-ropa-medica): scrubs, filipinas y gabachas para clínicas, hospitales y estudiantes.
+- [Prendas a la medida](https://costuramahn.pages.dev/servicio-prendas-personalizadas): camisas, pantalones de vestir y diseños desde cero.
+- [Arreglos de ropa](https://costuramahn.pages.dev/servicio-reparacion-y-ajuste): ruedos, entalles, cambio de zíper, botones y remiendos.
+- [Reparación de máquinas de coser](https://costuramahn.pages.dev/servicio-tecnico): mantenimiento, calibración y reparación de máquinas domésticas, rectas y overlock industriales.
+- [Restauración de máquinas de coser](https://costuramahn.pages.dev/servicio-restauracion-de-maquinas): máquinas antiguas, de pedal, domésticas e industriales.
 
 ## Más información
 
-- [Nosotros](https://costuramahn.pages.dev/nosotros.html)
-- [Máquinas de coser](https://costuramahn.pages.dev/maquinas.html)
-- [Contacto y ubicación](https://costuramahn.pages.dev/contacto.html)
+- [Nosotros](https://costuramahn.pages.dev/nosotros)
+- [Máquinas de coser](https://costuramahn.pages.dev/maquinas)
+- [Contacto y ubicación](https://costuramahn.pages.dev/contacto)

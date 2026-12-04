@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /404
 
 Sitemap: https://costuramahn.pages.dev/sitemap.xml

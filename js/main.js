@@ -338,10 +338,10 @@
      5. VENTANA "¿QUÉ NECESITAS COTIZAR?"
      ------------------------------------------------------------------------ */
   var QUOTE_OPTIONS = [
-    { label: 'Uniformes o prendas', icon: 'shirt', link: 'servicio-uniformes-empresariales.html#cotizacion' },
-    { label: 'Reparación y ajuste de ropa', icon: 'scissors', link: 'servicio-reparacion-y-ajuste.html#cotizacion' },
-    { label: 'Servicio técnico de máquinas', icon: 'wrench', link: 'servicio-tecnico.html#solicitud' },
-    { label: 'Restauración de máquinas', icon: 'machine', link: 'servicio-restauracion-de-maquinas.html#solicitud' }
+    { label: 'Uniformes o prendas', icon: 'shirt', link: '/servicio-uniformes-empresariales#cotizacion' },
+    { label: 'Reparación y ajuste de ropa', icon: 'scissors', link: '/servicio-reparacion-y-ajuste#cotizacion' },
+    { label: 'Servicio técnico de máquinas', icon: 'wrench', link: '/servicio-tecnico#solicitud' },
+    { label: 'Restauración de máquinas', icon: 'machine', link: '/servicio-restauracion-de-maquinas#solicitud' }
   ];
   var quoteChoice = 0;
 
