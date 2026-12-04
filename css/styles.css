@@ -3543,3 +3543,402 @@ h3 {
     display: none;
   }
 }
+
+/* ==========================================================================
+   AJUSTES DICIEMBRE 2026: formularios minimalistas 100 % responsivos,
+   flujo de proceso centrado con mayor presencia y visor deslizable fluido.
+   ========================================================================== */
+
+/* 1. Formularios minimalistas, editoriales y sin desbordamientos ----------- */
+.form-section,
+#cotizacion,
+#solicitud {
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+
+.form-section {
+  align-items: start;
+}
+
+.form-note {
+  align-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+  gap: 12px;
+  margin-top: 22px;
+  max-width: 440px;
+  padding: 14px 16px;
+}
+
+.form-note svg {
+  color: #8a7a5c;
+  flex-shrink: 0;
+  height: 20px;
+  width: 20px;
+}
+
+.form-note p {
+  color: var(--muted-foreground);
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+.quote-form {
+  display: grid;
+  gap: 20px 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.field > span {
+  color: #3a3733;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.field input:not([type="file"]),
+.field select,
+.field textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border: 1px solid #e2dcd1;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #00000005;
+  box-sizing: border-box;
+  color: #111;
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  max-width: 100%;
+  min-height: 48px;
+  min-width: 0;
+  padding: 12px 15px;
+  transition:
+    border-color 0.22s var(--ease-fluid),
+    box-shadow 0.22s var(--ease-fluid),
+    background-color 0.22s var(--ease-fluid);
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .field input:not([type="file"]):hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: #c8bfb0;
+  }
+}
+
+.field input:not([type="file"]):focus,
+.field select:focus,
+.field textarea:focus {
+  background-color: #fff;
+  border-color: #0b0b0b;
+  box-shadow: 0 0 0 3px #0b0b0b0d;
+  outline: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #968f84;
+  font-weight: 400;
+}
+
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c5a56' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  cursor: pointer;
+  overflow: hidden;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field input[type="date"] {
+  overflow: hidden;
+}
+
+.field input[type="date"]::-webkit-date-and-time-value {
+  min-height: 1.4em;
+  text-align: left;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.field input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.field input[type="number"]::-webkit-inner-spin-button,
+.field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field textarea {
+  line-height: 1.55;
+  min-height: 112px;
+  resize: vertical;
+}
+
+.field input[type="file"] {
+  background: #fff;
+  border: 1px dashed #d8d0c3;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #6f6a62;
+  cursor: pointer;
+  display: block;
+  font-size: 14px;
+  max-width: 100%;
+  min-height: 48px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 12px;
+  text-overflow: ellipsis;
+  transition: border-color 0.22s var(--ease-fluid);
+  width: 100%;
+}
+
+.field input[type="file"]:hover {
+  border-color: #b8ae9e;
+}
+
+.field input[type="file"]::file-selector-button {
+  background: var(--soft);
+  border: 1px solid #ded7ca;
+  border-radius: 7px;
+  color: #0b0b0b;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 12px;
+  padding: 7px 13px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.field input[type="file"]::file-selector-button:hover {
+  background: #ece6dc;
+  border-color: #cfc6b6;
+}
+
+.field small {
+  color: #7a746b;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.form-actions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  grid-column: 1 / -1;
+  justify-content: center;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.form-actions .button.whatsapp {
+  min-width: min(100%, 272px);
+  padding-inline: 28px;
+}
+
+.form-actions small {
+  color: #7a746b;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  width: auto;
+}
+
+/* En pantallas medianas, apilar columna lateral y formulario para no comprimir inputs */
+@media (width <= 960px) {
+  .form-section,
+  .contact-grid {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-section > div > p {
+    max-width: 540px;
+  }
+}
+
+@media (width <= 760px) {
+  .form-note {
+    margin-inline: auto;
+    margin-top: 18px;
+  }
+}
+
+/* En celular y ventanas estrechas, una sola columna limpia sin colisiones */
+@media (width <= 640px) {
+  .quote-form {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions .button.whatsapp {
+    width: 100%;
+  }
+}
+
+/* 2. Flujo de proceso centrado y con mayor protagonismo en todas las páginas */
+section:has(> .process) > .section-heading {
+  justify-content: center;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+section:has(> .process) > .section-heading > div {
+  margin-inline: auto;
+}
+
+.process {
+  gap: 28px;
+  margin-inline: auto;
+  max-width: 1120px;
+}
+
+.process > div > svg {
+  height: 34px;
+  padding: 0 16px;
+  width: 34px;
+}
+
+.process > div:not(:last-child)::after {
+  left: calc(50% + 34px);
+  right: calc(-50% + 34px - 28px);
+  top: 17px;
+}
+
+.process h3 {
+  font-size: 19.5px;
+  margin: 18px 0 6px;
+}
+
+.process p {
+  font-size: 15.5px;
+  max-width: 240px;
+}
+
+@media (width <= 760px) {
+  section:has(> .process) > .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .process {
+    gap: 26px !important;
+    grid-template-columns: max-content !important;
+    justify-content: center;
+    margin-inline: auto;
+    max-width: 100%;
+    width: fit-content;
+  }
+
+  .process > div {
+    align-items: center;
+    column-gap: 18px;
+    grid-template-columns: 30px auto;
+  }
+
+  .process > div > svg {
+    grid-row: auto;
+    height: 30px;
+    padding: 0;
+    width: 30px;
+  }
+
+  .process > div:not(:last-child)::after {
+    bottom: -21px;
+    left: 14.5px;
+    right: auto;
+    top: 35px;
+  }
+
+  .process h3 {
+    font-size: 18.5px;
+    line-height: 1.25;
+    margin: 0;
+  }
+}
+
+/* 3. Visor de galería: desenfoque elegante y deslizamiento direccional fluido */
+.modal-backdrop.is-lightbox {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: #0d0d0cc7;
+}
+
+.lightbox-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  place-items: center;
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+}
+
+.lightbox-figure .lightbox-media {
+  grid-area: 1 / 1;
+  max-height: 100%;
+  max-width: 100%;
+  transition:
+    transform 0.28s var(--ease-fluid),
+    opacity 0.26s var(--ease-fluid);
+  will-change: transform, opacity;
+}
+
+.lightbox-figure .lightbox-media.is-dragging {
+  transition: none !important;
+}
+
+.lightbox-figure .lightbox-media.is-leaving {
+  pointer-events: none;
+}
+
+.lightbox-nav:is(:active, .is-pressed) {
+  transform: scale(0.92);
+  transition-duration: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input:not([type="file"]),
+  .field select,
+  .field textarea,
+  .field input[type="file"],
+  .lightbox-figure .lightbox-media {
+    transition: none !important;
+  }
+}

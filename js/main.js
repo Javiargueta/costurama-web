@@ -427,31 +427,18 @@
 
   /* ------------------------------------------------------------------------
      7. FORMULARIOS
-     "Enviar por WhatsApp" arma el mensaje y abre la ventana de vista previa.
-     "Enviar por formulario" muestra un aviso (aún no hay servicio de envío).
+     Arma el mensaje estructurado y abre la conversación directa en WhatsApp.
      ------------------------------------------------------------------------ */
   document.addEventListener('submit', function (event) {
     var form = event.target.closest('.quote-form');
     if (!form) { return; }
     event.preventDefault();
 
-    var submitter = event.submitter;
-    if (submitter && submitter.value === 'form') {
-      var feedback = form.querySelector('.form-feedback');
-      if (!feedback) {
-        feedback = document.createElement('p');
-        feedback.className = 'form-feedback';
-        feedback.setAttribute('role', 'status');
-        form.appendChild(feedback);
-      }
-      feedback.textContent = 'Tu solicitud está preparada. Este prototipo no envía formularios. ' +
-        'Conecta el servicio de recepción para enviarla.';
-      return;
-    }
-
     var lines = [];
     new FormData(form).forEach(function (value, name) {
-      if (name !== 'Foto') { lines.push(name + ': ' + value); }
+      if (name !== 'Foto' && String(value).trim() !== '') {
+        lines.push(name + ': ' + String(value).trim());
+      }
     });
     var INTROS = {
       technical: 'Necesito servicio técnico para mi máquina.',
@@ -463,19 +450,19 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. GALERÍA DE REFERENCIAS (ampliar, anterior, siguiente)
+     8. GALERÍA DE REFERENCIAS (deslizamiento fluido en celular y escritorio)
      ------------------------------------------------------------------------ */
   function openGallery(gallery, startIndex) {
-    // Cada elemento puede ser una foto o un video (atributo data-video en el botón).
     var items = gallery.querySelectorAll('.gallery-item');
     var total = items.length;
     var index = startIndex;
     var onKey = null;
+    var currentMedia = null;
 
     var modal = openModal(gallery.getAttribute('data-category') || 'Galería de trabajos', null, function () {
       if (onKey) { document.removeEventListener('keydown', onKey); }
-      var playing = modal.querySelector('video');
-      if (playing) { playing.pause(); }
+      var playing = modal.querySelectorAll('video');
+      for (var v = 0; v < playing.length; v++) { playing[v].pause(); }
     });
     modal.classList.add('lightbox');
     modal.parentNode.classList.add('is-lightbox');
@@ -488,16 +475,20 @@
 
     var figure = modal.querySelector('.lightbox-figure');
 
-    function show(i, animate) {
-      index = (i + total) % total;
-      var item = items[index];
+    function preloadNeighbor(i) {
+      var neighbor = items[(i + total) % total];
+      if (!neighbor || neighbor.hasAttribute('data-video')) { return; }
+      var img = neighbor.querySelector('img');
+      if (img && img.getAttribute('src')) {
+        var pre = new Image();
+        pre.src = img.getAttribute('src');
+      }
+    }
+
+    function createMediaNode(item) {
       var thumb = item.querySelector('img');
       var videoSrc = item.getAttribute('data-video');
       var media;
-
-      var previous = figure.querySelector('video');
-      if (previous) { previous.pause(); }
-
       if (videoSrc) {
         media = document.createElement('video');
         media.src = videoSrc;
@@ -509,44 +500,121 @@
         media.setAttribute('aria-label', thumb ? thumb.getAttribute('alt') : 'Video del taller');
       } else {
         media = document.createElement('img');
+        media.decoding = 'async';
         media.src = thumb.getAttribute('src');
         media.alt = thumb.getAttribute('alt') || 'Trabajo hecho en Costurama';
       }
-
-      if (animate && !reduceMotion) { media.classList.add('is-swapping'); }
-      figure.textContent = '';
-      figure.appendChild(media);
+      media.className = 'lightbox-media';
+      return media;
     }
-    show(index, false);
+
+    function show(i, direction) {
+      index = (i + total) % total;
+      var nextMedia = createMediaNode(items[index]);
+      var oldLeaving = figure.querySelectorAll('.is-leaving');
+      for (var k = 0; k < oldLeaving.length; k++) { oldLeaving[k].remove(); }
+
+      if (direction && !reduceMotion && currentMedia) {
+        var outgoing = currentMedia;
+        if (outgoing.tagName === 'VIDEO') { outgoing.pause(); }
+        outgoing.classList.remove('is-dragging');
+        outgoing.classList.add('is-leaving');
+        void outgoing.offsetWidth;
+        outgoing.style.opacity = '0';
+        outgoing.style.transform = 'translate3d(' + (-direction * 56) + 'px, 0, 0) scale(0.985)';
+        window.setTimeout(function () {
+          if (outgoing.parentNode) { outgoing.remove(); }
+        }, 290);
+
+        nextMedia.style.transition = 'none';
+        nextMedia.style.opacity = '0';
+        nextMedia.style.transform = 'translate3d(' + (direction * 56) + 'px, 0, 0) scale(0.985)';
+        figure.appendChild(nextMedia);
+        void nextMedia.offsetWidth;
+        nextMedia.style.transition = '';
+        nextMedia.style.opacity = '1';
+        nextMedia.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      } else {
+        figure.textContent = '';
+        figure.appendChild(nextMedia);
+      }
+
+      currentMedia = nextMedia;
+      if (total > 1) {
+        preloadNeighbor(index + 1);
+        preloadNeighbor(index - 1);
+      }
+    }
+    show(index, 0);
 
     if (total > 1) {
       modal.querySelector('.lightbox-nav.prev').addEventListener('click', function (event) {
         event.stopPropagation();
-        show(index - 1, true);
+        show(index - 1, -1);
       });
       modal.querySelector('.lightbox-nav.next').addEventListener('click', function (event) {
         event.stopPropagation();
-        show(index + 1, true);
+        show(index + 1, 1);
       });
 
       onKey = function (event) {
-        if (event.key === 'ArrowLeft') { show(index - 1, true); }
-        if (event.key === 'ArrowRight') { show(index + 1, true); }
+        if (event.key === 'ArrowLeft') { show(index - 1, -1); }
+        if (event.key === 'ArrowRight') { show(index + 1, 1); }
       };
       document.addEventListener('keydown', onKey);
 
-      // Deslizar con el dedo en celular.
+      // Deslizar con seguimiento sutil del dedo en celular.
       var startX = null;
+      var startY = null;
+      var axis = null;
+      var lastDx = 0;
+
       modal.addEventListener('touchstart', function (event) {
-        // No cambiar de foto al usar los controles de un video.
-        startX = (event.target.tagName === 'VIDEO') ? null : event.touches[0].clientX;
+        if (event.target.tagName === 'VIDEO' || event.touches.length !== 1) {
+          startX = null;
+          return;
+        }
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        axis = null;
+        lastDx = 0;
       }, { passive: true });
-      modal.addEventListener('touchend', function (event) {
+
+      modal.addEventListener('touchmove', function (event) {
+        if (startX === null || !currentMedia || reduceMotion) { return; }
+        var dx = event.touches[0].clientX - startX;
+        var dy = event.touches[0].clientY - startY;
+        if (!axis) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { return; }
+          axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        }
+        if (axis !== 'x') { return; }
+        lastDx = dx;
+        currentMedia.classList.add('is-dragging');
+        var shift = dx * 0.44;
+        var fade = Math.max(0.72, 1 - Math.abs(dx) / 520);
+        currentMedia.style.transform = 'translate3d(' + shift.toFixed(1) + 'px, 0, 0)';
+        currentMedia.style.opacity = String(fade);
+      }, { passive: true });
+
+      function finishTouch() {
         if (startX === null) { return; }
-        var dx = event.changedTouches[0].clientX - startX;
         startX = null;
-        if (Math.abs(dx) > 45) { show(index + (dx < 0 ? 1 : -1), true); }
-      }, { passive: true });
+        if (axis === 'x' && currentMedia) {
+          if (Math.abs(lastDx) > 42) {
+            show(index + (lastDx < 0 ? 1 : -1), lastDx < 0 ? 1 : -1);
+          } else {
+            currentMedia.classList.remove('is-dragging');
+            currentMedia.style.transform = 'translate3d(0, 0, 0)';
+            currentMedia.style.opacity = '1';
+          }
+        }
+        axis = null;
+        lastDx = 0;
+      }
+
+      modal.addEventListener('touchend', finishTouch, { passive: true });
+      modal.addEventListener('touchcancel', finishTouch, { passive: true });
     }
 
     // Clic en el espacio vacío alrededor de la foto: cierra el visor.
@@ -711,8 +779,8 @@
   var PRESS_SELECTOR = '.button, .floating-whatsapp, .text-link, a.bento-card, a.path-card, ' +
     '.service-card, .machine-card, .gallery-item, .quote-choices button, .faq summary, ' +
     '.nav-drop > button, .dropdown a, .dropdown > button, .desktop-nav > a:not(.button), ' +
-    '.mobile-nav > a:not(.button), .mobile-toggle, .close, .thumbnails button, .path-dot, ' +
-    '.alternative, .modal-form-link';
+    '.mobile-nav > a:not(.button), .mobile-toggle, .close, .lightbox-nav, .thumbnails button, ' +
+    '.path-dot, .modal-form-link';
   var activePress = null;
 
   function clearPressed(immediate) {
