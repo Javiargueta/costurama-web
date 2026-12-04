@@ -1,12 +1,14 @@
 {
-  "name": "Costurama",
+  "name": "Costurama HN | Sastrería y Confección en Siguatepeque",
   "short_name": "Costurama",
-  "description": "Sastrería y confección en Siguatepeque, Honduras",
+  "description": "Taller de sastrería y confección en Siguatepeque, Honduras (+35 años). Uniformes empresariales, escolares, ropa médica, prendas a medida, arreglos y máquinas de coser.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fcfbf9",
-  "theme_color": "#0b0b0b",
+  "theme_color": "#fcfbf9",
   "lang": "es-HN",
+  "categories": ["shopping", "business", "lifestyle"],
   "icons": [
     {
       "src": "img/icon-192.webp",

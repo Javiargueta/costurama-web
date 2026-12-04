@@ -73,6 +73,11 @@
      ------------------------------------------------------------------------ */
   var currentModal = null;
   var reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function setThemeColor(color) {
+    if (themeMeta) { themeMeta.setAttribute('content', color); }
+  }
 
   function openModal(title, insertAfter, onClose) {
     closeModal(true);
@@ -463,9 +468,17 @@
       if (onKey) { document.removeEventListener('keydown', onKey); }
       var playing = modal.querySelectorAll('video');
       for (var v = 0; v < playing.length; v++) { playing[v].pause(); }
+      setThemeColor('#fcfbf9');
+      window.setTimeout(function () {
+        if (!document.querySelector('.modal-backdrop.is-lightbox:not(.is-closing)')) {
+          document.documentElement.classList.remove('has-lightbox');
+        }
+      }, reduceMotion ? 0 : 190);
     });
     modal.classList.add('lightbox');
     modal.parentNode.classList.add('is-lightbox');
+    document.documentElement.classList.add('has-lightbox');
+    setThemeColor('#141413');
     modal.insertAdjacentHTML('beforeend',
       '<figure class="lightbox-figure"></figure>' +
       (total > 1

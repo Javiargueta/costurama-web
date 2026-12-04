@@ -3890,11 +3890,75 @@ section:has(> .process) > .section-heading > div {
   }
 }
 
-/* 3. Visor de galería: desenfoque elegante y deslizamiento direccional fluido */
+/* 3. Visor de galería: desenfoque de borde a borde sin franjas blancas en iOS */
+main {
+  background-color: var(--background);
+}
+
+.navbar {
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+main {
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+}
+
+footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html.has-lightbox,
+html.has-lightbox body {
+  background-color: #141413;
+  overscroll-behavior: none;
+}
+
+html.has-lightbox .navbar,
+html.has-lightbox .floating-whatsapp {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .modal-backdrop.is-lightbox {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  background: #0d0d0cc7;
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+  background: #141413cc;
+  bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+  height: auto;
+  left: calc(-1 * env(safe-area-inset-left, 0px));
+  min-height: 100dvh;
+  min-height: 100lvh;
+  overscroll-behavior: none;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  right: calc(-1 * env(safe-area-inset-right, 0px));
+  top: calc(-1 * env(safe-area-inset-top, 0px));
+}
+
+.modal.lightbox .close {
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  top: calc(18px + env(safe-area-inset-top, 0px));
+}
+
+@media (width <= 760px) {
+  .floating-whatsapp {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal.lightbox {
+    padding:
+      calc(64px + env(safe-area-inset-top, 0px))
+      12px
+      calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lightbox-nav {
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .lightbox-figure {
