@@ -43,6 +43,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://javiargueta.github.io/costurama-web/servicio-restauracion-de-maquinas.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://javiargueta.github.io/costurama-web/nosotros.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>yearly</changefreq>

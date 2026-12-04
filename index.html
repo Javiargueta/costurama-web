@@ -29,7 +29,10 @@
   <link rel="icon" type="image/webp" sizes="32x32" href="img/favicon-32.webp" />
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.webp" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=20261203d" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://javiargueta.github.io/costurama-web/#negocio", "name": "Costurama", "slogan": "Elegancia y estilo", "description": "Taller de sastrería y confección en Siguatepeque, Honduras, con más de 35 años de oficio. Uniformes empresariales y escolares, ropa médica, prendas personalizadas, arreglos y servicio técnico de máquinas de coser.", "url": "https://javiargueta.github.io/costurama-web/", "logo": "https://javiargueta.github.io/costurama-web/img/COSTURAMA.webp", "image": "https://javiargueta.github.io/costurama-web/img/og-costurama.webp", "telephone": "+504 9289-8429", "address": {"@type": "PostalAddress", "streetAddress": "Pasaje Sammy, detrás del Mercado San Pablo, Barrio El Centro", "addressLocality": "Siguatepeque", "addressRegion": "Comayagua", "addressCountry": "HN"}, "areaServed": [{"@type": "City", "name": "Siguatepeque"}, {"@type": "Country", "name": "Honduras"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"}], "sameAs": ["https://www.instagram.com/costuramahn/"], "knowsAbout": ["Sastrería", "Confección de uniformes", "Ropa médica", "Arreglos de ropa", "Reparación de máquinas de coser"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Costurama", "url": "https://javiargueta.github.io/costurama-web/", "inLanguage": "es-HN", "publisher": {"@id": "https://javiargueta.github.io/costurama-web/#negocio"}}</script>
 </head>
@@ -63,10 +66,9 @@
               <path d="m6 9 6 6 6-6" />
             </svg></button>
           <div class="dropdown" hidden>
-            <a href="maquinas.html" style="display: none;">Máquinas domésticas e industriales</a>
+            <a href="maquinas.html">Catálogo de máquinas</a>
             <a href="servicio-tecnico.html">Servicio técnico</a>
-            <button data-consult="Quiero información sobre máquinas de coser." data-close-menu>Solicitar
-              información</button>
+            <a href="servicio-restauracion-de-maquinas.html">Restauración de máquinas</a>
           </div>
         </div>
         <a href="nosotros.html">Nosotros</a>
@@ -89,27 +91,8 @@
         <h1>Cada puntada<br>cuenta una <em>historia.</em></h1>
         <p>Confeccionamos lo que imaginas. Cuidamos lo que ya tienes.</p>
         <div class="button-row">
-          <button class="button primary" type="button" data-quote>Cuéntanos tu idea</button>
-          <a class="button text" href="#servicios">Conoce nuestros servicios <svg width="18" height="18"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg></a>
-        </div>
-        <div class="hero-note">
-          <span class="note-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="6" cy="6" r="3" />
-              <path d="M8.12 8.12 12 12" />
-              <path d="M20 4 8.12 15.88" />
-              <circle cx="6" cy="18" r="3" />
-              <path d="M14.8 14.8 20 20" />
-            </svg>
-          </span>
-          <span>Prendas, uniformes y máquinas de coser.<br><strong>Todo comienza aquí, en nuestro
-              taller.</strong></span>
+          <button class="button primary" type="button" data-quote>Realizar una cotización</button>
+          <a class="button text" href="#servicios">Ver servicios <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="hero-visual">
@@ -117,23 +100,15 @@
           <img width="2048" height="3072" src="img/hero.webp" alt="Sastre cortando tela en el taller" fetchpriority="high">
         </div>
         <div class="hero-stamp">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="6" cy="6" r="3" />
-            <path d="M8.12 8.12 12 12" />
-            <path d="M20 4 8.12 15.88" />
-            <circle cx="6" cy="18" r="3" />
-            <path d="M14.8 14.8 20 20" />
-          </svg>
           <span>HECHO CON<br><strong>oficio y corazón</strong></span>
         </div>
       </div>
     </section>
     <section class="highlights container" aria-label="Por qué elegirnos">
-      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><strong>Confección a medida</strong></div>
-      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg><strong>Pedidos individuales o por volumen</strong></div>
-      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><strong>Logo o bordado de tu marca</strong></div>
-      <div><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><strong>Cotiza por WhatsApp</strong></div>
+      <div><strong>Más de 35 años de oficio</strong></div>
+      <div><strong>Confección a medida</strong></div>
+      <div><strong>Pedidos individuales o por volumen</strong></div>
+      <div><strong>Bordado del logo de tu marca</strong></div>
     </section>
     <section class="path-section container">
       <div class="path-header">
@@ -154,21 +129,16 @@
             <span>Confección y ajustes a tu medida</span>
           </div>
         </a>
-        <article class="path-card path-card--coming-soon">
+        <a class="path-card" href="servicio-restauracion-de-maquinas.html">
           <div class="path-top">
-            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path
-                d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-              <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-              <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-            </svg>
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M18 20V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4h14"/><path d="M5.5 10v3h3v-3"/><path d="M7 13v3.5"/><path d="M14 20v-3h4"/></svg>
           </div>
-          <h3>Máquinas de coser</h3>
+          <h3>Quiero restaurar
+            una máquina</h3>
           <div class="path-bottom">
-            <span>Próximamente tendremos máquinas disponibles</span>
+            <span>Como nueva, otra vez</span>
           </div>
-        </article>
+        </a>
         <a class="path-card" href="servicio-tecnico.html">
           <div class="path-top">
             <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
@@ -186,7 +156,7 @@
       </div>
       <div class="path-dots" role="tablist" aria-label="Deslizar opciones">
         <button class="path-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Prenda o uniforme" data-slide="0"></button>
-        <button class="path-dot" type="button" role="tab" aria-selected="false" aria-label="Máquinas de coser" data-slide="1"></button>
+        <button class="path-dot" type="button" role="tab" aria-selected="false" aria-label="Restauración de máquina" data-slide="1"></button>
         <button class="path-dot" type="button" role="tab" aria-selected="false" aria-label="Reparación de máquina" data-slide="2"></button>
       </div>
     </section>
@@ -201,9 +171,9 @@
           <div class="bento-copy">
             <div>
               <h3>Uniformes empresariales</h3>
-              <p>Imagen ejecutiva y duradera para oficinas, hoteles, comercios e instituciones.</p>
+              <p>Para oficinas, hoteles, comercios e instituciones.</p>
             </div>
-            <span class="bento-cta">Ver detalles <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            <span class="bento-cta">Ver detalles</span>
           </div>
           <div class="bento-media">
             <img width="1080" height="1080" src="img/cards/card-empresariales.webp" alt="Uniforme empresarial de camisa azul y pantalón negro">
@@ -216,7 +186,6 @@
           <div class="bento-copy">
             <div class="bento-head">
               <h3>Ropa médica</h3>
-              <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
             </div>
             <p>Comodidad y resistencia para jornadas clínicas.</p>
           </div>
@@ -228,7 +197,6 @@
           <div class="bento-copy">
             <div class="bento-head">
               <h3>Uniformes escolares</h3>
-              <span class="bento-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
             </div>
             <p>Confección pensada para acompañar cada día.</p>
           </div>
@@ -237,9 +205,9 @@
           <div class="bento-copy">
             <div>
               <h3>Reparación y ajuste de prendas</h3>
-              <p>Entalles, ruedos y arreglos precisos para darle nueva vida a tu ropa.</p>
+              <p>Ruedos, entalles y arreglos precisos.</p>
             </div>
-            <span class="bento-cta">Ver detalles <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            <span class="bento-cta">Ver detalles</span>
           </div>
           <div class="bento-media">
             <img width="1096" height="1100" src="img/hero/reparacion.webp" alt="Ajuste de prenda de mezclilla en máquina de coser">
@@ -249,9 +217,9 @@
           <div class="bento-copy">
             <div>
               <h3>Prendas personalizadas</h3>
-              <p>Camisas, pantalones y piezas confeccionadas desde cero según tu idea y medidas.</p>
+              <p>Confeccionadas desde cero a tu medida.</p>
             </div>
-            <span class="bento-cta">Explorar servicio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            <span class="bento-cta">Explorar servicio</span>
           </div>
           <div class="bento-media">
             <img width="1080" height="1080" src="img/cards/card-personalizado.webp" alt="Prendas personalizadas: camisas, pantalones y chaquetas">
@@ -266,7 +234,7 @@
         </div>
         <div class="business-copy">
           <h2>Una buena imagen empieza <em>en tu equipo.</em></h2>
-          <p>Uniformes para oficinas, hoteles, restaurantes, colegios y clínicas, confeccionados en nuestro taller de Siguatepeque.</p>
+          <p>Uniformes para empresas, colegios y clínicas, hechos en nuestro taller.</p>
           <div class="business-specs" role="list">
             <div class="business-spec" role="listitem">
               <strong>Producción por volumen</strong>
@@ -302,22 +270,22 @@
         <div>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
           <h3>Consulta</h3>
-          <p>Cuéntanos qué necesitas y comparte tu idea.</p>
+          <p>Cuéntanos qué necesitas.</p>
         </div>
         <div>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
           <h3>Cotización</h3>
-          <p>Revisamos los detalles y te enviamos el precio.</p>
+          <p>Te enviamos el precio y el plazo.</p>
         </div>
         <div>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
           <h3>Confección</h3>
-          <p>Trabajamos tu pedido con atención en cada puntada.</p>
+          <p>Confeccionamos tu pedido en el taller.</p>
         </div>
         <div>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
           <h3>Entrega</h3>
-          <p>Coordinamos contigo la entrega de tus prendas.</p>
+          <p>Coordinamos la entrega contigo.</p>
         </div>
       </div>
     </section>
@@ -328,80 +296,53 @@
             <h2>Así trabajamos. <em>Así queda.</em></h2>
           </div>
         </div>
-        <h3 class="gallery-title">Hecho aquí</h3>
         <div class="gallery compact">
-          <button class="gallery-item" aria-label="Ampliar referencia 1">
+          <button class="gallery-item" aria-label="Ampliar foto 1">
             <div class="photo">
-              <img decoding="async" width="1339" height="1175" src="img/catalogo/uniformes/empresariales/u2.webp" alt="Uniforme empresarial confeccionado en el taller"
-                loading="lazy">
+              <img decoding="async" loading="lazy" width="1339" height="1175" src="img/catalogo/uniformes/empresariales/u2.webp" alt="Uniforme empresarial confeccionado en el taller">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
-          <button class="gallery-item" aria-label="Ampliar referencia 2">
+          <button class="gallery-item" aria-label="Ampliar foto 2">
             <div class="photo">
-              <img decoding="async" width="1096" height="1100" src="img/hero/reparacion.webp" alt="Ajuste de prenda en máquina de coser" loading="lazy">
+              <img decoding="async" loading="lazy" width="1086" height="1448" src="img/catalogo/medico/m1.webp" alt="Ropa médica confeccionada en el taller">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
-          <button class="gallery-item" aria-label="Ampliar referencia 3">
+          <button class="gallery-item" aria-label="Ampliar foto 3">
             <div class="photo">
-              <img decoding="async" width="3168" height="2717" src="img/hero/nosotros.webp" alt="Máquina de coser antigua en el taller" loading="lazy">
+              <img decoding="async" loading="lazy" width="858" height="1262" src="img/catalogo/uniformes/escolares/u1.webp" alt="Uniforme escolar confeccionado en el taller">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
-          <button class="gallery-item" aria-label="Ampliar referencia 4">
+          <button class="gallery-item" aria-label="Ampliar foto 4">
             <div class="photo">
-              <img decoding="async" width="1448" height="769" src="img/hero/hecho-aqui.webp" alt="Pantalones de trabajo en varios colores" loading="lazy">
+              <img decoding="async" loading="lazy" width="1448" height="769" src="img/hero/hecho-aqui.webp" alt="Pantalones de trabajo en varios colores">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
-          <button class="gallery-item" aria-label="Ampliar referencia 5">
+          <button class="gallery-item" aria-label="Ampliar foto 5">
             <div class="photo">
-              <img decoding="async" width="858" height="1262" src="img/catalogo/uniformes/escolares/u1.webp" alt="Uniforme escolar confeccionado en el taller"
-                loading="lazy">
+              <img decoding="async" loading="lazy" width="1448" height="1086" src="img/catalogo/uniformes/empresariales/u3.webp" alt="Uniformes empresariales terminados">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
-          <button class="gallery-item" aria-label="Ampliar referencia 6">
+          <button class="gallery-item" aria-label="Ampliar foto 6">
             <div class="photo">
-              <img decoding="async" width="1086" height="1448" src="img/catalogo/medico/m1.webp" alt="Ropa médica confeccionada en el taller" loading="lazy">
+              <img decoding="async" loading="lazy" width="1158" height="1358" src="img/catalogo/medico/m22.webp" alt="Conjunto de ropa médica">
             </div>
             <span class="gallery-plus">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             </span>
           </button>
         </div>
@@ -410,6 +351,7 @@
     <section class="section container trust">
       <div>
         <h2>La confianza se gana.<br><em>Puntada a puntada.</em></h2>
+        <p>Cada pedido pasa por manos con oficio, del primer corte a la entrega.</p>
         <div class="numbers">
           <div>
             <strong>35+</strong>
@@ -424,7 +366,7 @@
     <section class="closing container">
       <div>
         <h2>¿Tienes un pedido en mente?</h2>
-        <p>Cuéntanos qué necesitas. Empecemos por una conversación.</p>
+        <p>Escríbenos y te respondemos por WhatsApp.</p>
       </div>
       <div class="button-row">
         <button class="button gold" type="button" data-quote>Cotizar mi pedido</button>
@@ -446,6 +388,7 @@
         <a href="#servicios">Servicios</a>
         <a href="maquinas.html">Máquinas de coser</a>
         <a href="servicio-tecnico.html">Servicio técnico</a>
+        <a href="servicio-restauracion-de-maquinas.html">Restauración de máquinas</a>
         <a href="nosotros.html">Nosotros</a>
       </div>
       <div>
@@ -468,7 +411,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
     <span>¿Hablamos?</span>
   </button>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261203d"></script>
 </body>
 
 </html>

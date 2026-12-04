@@ -41,6 +41,10 @@
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     'shirt': '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
     'layers': '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'scissors': '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+    'machine': '<path d="M2 20h20"/><path d="M18 20V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4h14"/><path d="M5.5 10v3h3v-3"/><path d="M7 13v3.5"/><path d="M14 20v-3h4"/>',
     'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>'
   };
 
@@ -329,9 +333,10 @@
      5. VENTANA "¿QUÉ NECESITAS COTIZAR?"
      ------------------------------------------------------------------------ */
   var QUOTE_OPTIONS = [
-    { label: 'Prenda o uniforme', icon: 'shirt', link: 'servicio-uniformes-escolares.html#cotizacion' },
-    { label: 'Máquina de coser', icon: 'layers', link: 'maquinas.html' },
-    { label: 'Reparación de máquina', icon: 'wrench', link: 'servicio-tecnico.html' }
+    { label: 'Uniformes o prendas', icon: 'shirt', link: 'servicio-uniformes-empresariales.html#cotizacion' },
+    { label: 'Reparación y ajuste de ropa', icon: 'scissors', link: 'servicio-reparacion-y-ajuste.html#cotizacion' },
+    { label: 'Servicio técnico de máquinas', icon: 'wrench', link: 'servicio-tecnico.html#solicitud' },
+    { label: 'Restauración de máquinas', icon: 'machine', link: 'servicio-restauracion-de-maquinas.html#solicitud' }
   ];
   var quoteChoice = 0;
 
@@ -347,12 +352,12 @@
     }
 
     modal.insertAdjacentHTML('beforeend',
-      '<p>Elige una opción. Te ayudamos con los siguientes pasos.</p>' +
+      '<p>Elige el servicio y te respondemos por WhatsApp con los siguientes pasos.</p>' +
       '<div class="quote-choices">' + choices + '</div>' +
       '<button class="button whatsapp" type="button">' + icon('message-circle', 18) +
-        ' Continuar a WhatsApp</button>' +
+        ' Continuar por WhatsApp</button>' +
       '<a class="modal-form-link" href="' + QUOTE_OPTIONS[quoteChoice].link + '">' +
-        'Prefiero completar un formulario ' + icon('arrow-right', 16) + '</a>');
+        'Prefiero llenar el formulario ' + icon('arrow-right', 16) + '</a>');
 
     var buttons = modal.querySelectorAll('.quote-choices button');
     var formLink = modal.querySelector('.modal-form-link');
@@ -379,7 +384,7 @@
 
     modal.querySelector('.whatsapp').addEventListener('click', function () {
       closeModal(!WHATSAPP_NUMBER);
-      openMessage('Hola, Costurama. Necesito cotizar: ' + QUOTE_OPTIONS[quoteChoice].label.toLowerCase() + '.');
+      openMessage('Hola, Costurama. Me gustaría cotizar: ' + QUOTE_OPTIONS[quoteChoice].label.toLowerCase() + '.');
     });
     formLink.addEventListener('click', function () { closeModal(); });
   }
@@ -448,9 +453,12 @@
     new FormData(form).forEach(function (value, name) {
       if (name !== 'Foto') { lines.push(name + ': ' + value); }
     });
-    var intro = (form.getAttribute('data-form') === 'technical')
-      ? 'Necesito servicio técnico.'
-      : 'Me gustaría cotizar.';
+    var INTROS = {
+      technical: 'Necesito servicio técnico para mi máquina.',
+      restoration: 'Me interesa restaurar una máquina de coser.',
+      repair: 'Necesito una reparación o ajuste de ropa.'
+    };
+    var intro = INTROS[form.getAttribute('data-form')] || 'Me gustaría cotizar.';
     openMessage('Hola, Costurama. ' + intro + '\n' + lines.join('\n'));
   });
 
@@ -458,50 +466,107 @@
      8. GALERÍA DE REFERENCIAS (ampliar, anterior, siguiente)
      ------------------------------------------------------------------------ */
   function openGallery(gallery, startIndex) {
-    var images = gallery.querySelectorAll('.gallery-item img');
-    var total = images.length;
-    var category = gallery.getAttribute('data-category') || 'Nuestro oficio';
+    // Cada elemento puede ser una foto o un video (atributo data-video en el botón).
+    var items = gallery.querySelectorAll('.gallery-item');
+    var total = items.length;
     var index = startIndex;
+    var onKey = null;
 
-    function titleFor(i) { return category + ' (' + (i + 1) + ' de ' + total + ')'; }
-
-    var modal = openModal(titleFor(index));
+    var modal = openModal(gallery.getAttribute('data-category') || 'Galería de trabajos', null, function () {
+      if (onKey) { document.removeEventListener('keydown', onKey); }
+      var playing = modal.querySelector('video');
+      if (playing) { playing.pause(); }
+    });
+    modal.classList.add('lightbox');
+    modal.parentNode.classList.add('is-lightbox');
     modal.insertAdjacentHTML('beforeend',
-      '<div class="photo"><img alt="Trabajo hecho en Costurama" loading="lazy"></div>' +
-      '<div class="button-row">' +
-        '<button class="button secondary" type="button">Anterior</button>' +
-        '<button class="button primary" type="button">Siguiente ' + icon('arrow-right', 16) + '</button>' +
-      '</div>');
+      '<figure class="lightbox-figure"></figure>' +
+      (total > 1
+        ? '<button class="lightbox-nav prev" type="button" aria-label="Foto anterior">' + icon('chevron-left', 24) + '</button>' +
+          '<button class="lightbox-nav next" type="button" aria-label="Foto siguiente">' + icon('chevron-right', 24) + '</button>'
+        : ''));
 
-    var photo = modal.querySelector('.photo img');
-    var heading = modal.querySelector('h2');
+    var figure = modal.querySelector('.lightbox-figure');
 
     function show(i, animate) {
       index = (i + total) % total;
-      if (animate && !reduceMotion) {
-        photo.classList.remove('is-swapping');
-        void photo.offsetWidth;
-        photo.classList.add('is-swapping');
+      var item = items[index];
+      var thumb = item.querySelector('img');
+      var videoSrc = item.getAttribute('data-video');
+      var media;
+
+      var previous = figure.querySelector('video');
+      if (previous) { previous.pause(); }
+
+      if (videoSrc) {
+        media = document.createElement('video');
+        media.src = videoSrc;
+        media.controls = true;
+        media.playsInline = true;
+        media.autoplay = true;
+        media.preload = 'metadata';
+        if (thumb) { media.poster = thumb.getAttribute('src'); }
+        media.setAttribute('aria-label', thumb ? thumb.getAttribute('alt') : 'Video del taller');
+      } else {
+        media = document.createElement('img');
+        media.src = thumb.getAttribute('src');
+        media.alt = thumb.getAttribute('alt') || 'Trabajo hecho en Costurama';
       }
-      photo.setAttribute('src', images[index].getAttribute('src'));
-      heading.textContent = titleFor(index);
-      modal.setAttribute('aria-label', titleFor(index));
+
+      if (animate && !reduceMotion) { media.classList.add('is-swapping'); }
+      figure.textContent = '';
+      figure.appendChild(media);
     }
     show(index, false);
 
-    modal.querySelector('.button.secondary').addEventListener('click', function () { show(index - 1, true); });
-    modal.querySelector('.button.primary').addEventListener('click', function () { show(index + 1, true); });
+    if (total > 1) {
+      modal.querySelector('.lightbox-nav.prev').addEventListener('click', function (event) {
+        event.stopPropagation();
+        show(index - 1, true);
+      });
+      modal.querySelector('.lightbox-nav.next').addEventListener('click', function (event) {
+        event.stopPropagation();
+        show(index + 1, true);
+      });
+
+      onKey = function (event) {
+        if (event.key === 'ArrowLeft') { show(index - 1, true); }
+        if (event.key === 'ArrowRight') { show(index + 1, true); }
+      };
+      document.addEventListener('keydown', onKey);
+
+      // Deslizar con el dedo en celular.
+      var startX = null;
+      modal.addEventListener('touchstart', function (event) {
+        // No cambiar de foto al usar los controles de un video.
+        startX = (event.target.tagName === 'VIDEO') ? null : event.touches[0].clientX;
+      }, { passive: true });
+      modal.addEventListener('touchend', function (event) {
+        if (startX === null) { return; }
+        var dx = event.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 45) { show(index + (dx < 0 ? 1 : -1), true); }
+      }, { passive: true });
+    }
+
+    // Clic en el espacio vacío alrededor de la foto: cierra el visor.
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal || event.target.classList.contains('lightbox-figure')) { closeModal(); }
+    });
   }
 
   /* ------------------------------------------------------------------------
      9. COMPARADOR ANTES / DESPUÉS
      ------------------------------------------------------------------------ */
-  var slider = document.querySelector('.before-section input[type="range"]');
-  if (slider) {
-    var overlay = document.querySelector('.before-overlay');
-    slider.addEventListener('input', function () {
-      overlay.style.width = slider.value + '%';
-    });
+  var compares = document.querySelectorAll('.compare');
+  for (var cmp = 0; cmp < compares.length; cmp++) {
+    (function (box) {
+      var range = box.querySelector('input[type="range"]');
+      if (!range) { return; }
+      function update() { box.style.setProperty('--pos', range.value + '%'); }
+      range.addEventListener('input', update);
+      update();
+    })(compares[cmp]);
   }
 
   /* ------------------------------------------------------------------------

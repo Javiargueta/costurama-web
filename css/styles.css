@@ -2687,3 +2687,859 @@ a.bento-card:is(:active, .is-pressed),
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   REFINAMIENTO 2026-12: sobriedad, Inter, iconos sin fondo, cotización
+   rápida, galería minimalista y comparador antes / después.
+   ========================================================================== */
+
+/* Tipografía única: Inter. Los acentos en café se mantienen, sin cursiva. */
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --default-font-family: var(--font-sans);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+}
+
+em,
+h1 em,
+h2 em,
+.hero-stamp strong {
+  font-family: inherit;
+  font-style: normal;
+}
+
+h1 em,
+h2 em {
+  color: #8a7a5c;
+  font-weight: inherit;
+}
+
+/* Iconos sobrios: sin cuadro de fondo, un poco más grandes y en tinta. */
+.path-top svg,
+.technical-grid article > svg,
+.includes svg,
+.process > div > svg,
+.highlights svg {
+  background: none !important;
+  border-radius: 0;
+  box-sizing: content-box;
+  color: #0b0b0b;
+  height: 34px;
+  padding: 0;
+  width: 34px;
+}
+
+.path-card:nth-child(2) .path-top svg {
+  background: none;
+  color: #0b0b0b;
+}
+
+.includes svg {
+  color: #8a7a5c;
+  height: 28px;
+  width: 28px;
+}
+
+.process > div > svg {
+  color: #8a7a5c;
+  height: 32px;
+  width: 32px;
+}
+
+@media (width <= 760px) {
+  .path-top svg,
+  .technical-grid article > svg,
+  .process > div > svg {
+    height: 28px;
+    padding: 0;
+    width: 28px;
+  }
+
+  .includes svg {
+    height: 24px;
+    padding: 0;
+    width: 24px;
+  }
+}
+
+/* Franja de beneficios: solo texto, separada por líneas finas. */
+.highlights > div {
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.highlights strong {
+  color: #2a2826;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+/* Tarjetas de servicios sin flechas. */
+.bento-cta {
+  gap: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Galería ampliada: visor a pantalla completa, sin título ni contador.
+   Los controles se posicionan con "absolute" dentro del visor (no "fixed"),
+   porque la animación del modal deja un transform que rompe "fixed".
+   ------------------------------------------------------------------------- */
+.modal-backdrop.is-lightbox {
+  padding: 0;
+}
+
+.modal.lightbox {
+  align-items: center;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  padding: 72px 84px;
+  position: relative;
+  width: 100%;
+}
+
+.modal.lightbox > h2 {
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.lightbox-figure {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  pointer-events: none;
+  width: 100%;
+}
+
+.lightbox-figure img,
+.lightbox-figure video {
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: auto;
+  width: auto;
+}
+
+.modal.lightbox .close,
+.lightbox-nav {
+  align-items: center;
+  background: #ffffff24;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  position: absolute;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 48px;
+  z-index: 2;
+}
+
+.modal.lightbox .close:hover,
+.lightbox-nav:hover {
+  background: #ffffff40;
+}
+
+.modal.lightbox .close {
+  right: 18px;
+  top: 18px;
+}
+
+.lightbox-nav {
+  top: calc(50% - 24px);
+}
+
+.lightbox-nav.prev { left: 18px; }
+.lightbox-nav.next { right: 18px; }
+
+@media (width <= 760px) {
+  .modal.lightbox {
+    padding: 64px 12px 96px;
+  }
+
+  .lightbox-nav {
+    bottom: 28px;
+    top: auto;
+  }
+
+  .lightbox-nav.prev { left: calc(50% - 60px); }
+  .lightbox-nav.next { right: calc(50% - 60px); }
+}
+
+/* -------------------------------------------------------------------------
+   Comparador antes / después (restauración de máquinas)
+   Imágenes recomendadas: 1600 × 1200 px (4:3), mismo encuadre en ambas.
+   ------------------------------------------------------------------------- */
+.compare-section {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.compare-section .section-heading p {
+  color: var(--muted-foreground);
+  margin-top: 10px;
+  max-width: 560px;
+}
+
+.compare {
+  --pos: 50%;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+  border-radius: 16px;
+  margin-inline: auto;
+  max-width: 960px;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.compare img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+.compare .compare-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare-divider {
+  background: #fff;
+  bottom: 0;
+  left: var(--pos);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 2px;
+}
+
+.compare-handle {
+  align-items: center;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px -6px #00000066;
+  color: #0b0b0b;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+}
+
+.compare-tag {
+  background: #0b0b0bcc;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  pointer-events: none;
+  position: absolute;
+  top: 16px;
+}
+
+.compare-tag.before { left: 16px; }
+.compare-tag.after { right: 16px; }
+
+.compare input[type="range"] {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.compare input[type="range"]:focus-visible + .compare-divider .compare-handle {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 3px;
+}
+
+.compare-note {
+  color: #6f6a62;
+  font-size: 13px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+@media (width <= 760px) {
+  .compare {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+  }
+}
+
+/* Catálogo de máquinas: aviso de próxima apertura */
+.catalog-soon {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-bottom: clamp(48px, 6vw, 80px);
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.catalog-soon > svg {
+  color: #8a7a5c;
+}
+
+.catalog-soon h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  margin-bottom: 12px;
+}
+
+.catalog-soon p {
+  color: var(--muted-foreground);
+  max-width: 560px;
+}
+
+.catalog-soon .button-row {
+  margin-top: 24px;
+}
+
+@media (width <= 760px) {
+  .catalog-soon {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .catalog-soon .button-row {
+    justify-content: center;
+  }
+}
+
+.lightbox-figure .is-swapping {
+  animation: costuramaSoftSwap 0.24s var(--ease-fluid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-figure .is-swapping {
+    animation: none;
+  }
+}
+
+/* Inter también en títulos y cifras (antes Aptos) */
+:root,
+h1, h2, h3, h4,
+.path-card h3,
+.numbers strong,
+.quote-mark {
+  font-family: var(--font-sans);
+}
+
+/* Tarjeta destacada (oscura) de "¿Qué necesitas hoy?" */
+.path-grid > .path-card:nth-child(2) .path-top svg {
+  color: var(--primary-foreground);
+}
+
+/* Solo para la vista de prueba: simula el "antes" mientras llegan las fotos reales. */
+.compare--demo .compare-before {
+  filter: grayscale(1) sepia(0.35) brightness(0.72) contrast(0.9);
+}
+
+.page-intro .button-row {
+  margin-top: 24px;
+}
+
+/* Modal de cotizar: el icono del servicio siempre a la izquierda */
+.quote-choices button > svg:only-of-type {
+  margin-left: 0;
+}
+
+.quote-choices button > svg:first-child {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   UNIDAD VISUAL 2026-12 (b): una sola card, una sola animación, pasos como
+   línea de tiempo y heroes sin espacio muerto.
+   ========================================================================== */
+
+/* 1. Card única: mismo borde, radio, sombra, padding y tipografía ---------- */
+.path-card,
+.technical-grid article,
+.includes > div,
+.machine-card,
+.bento-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px #0000000a;
+}
+
+.technical-grid article,
+.includes > div {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.technical-grid article > svg,
+.includes > div > svg,
+.path-top svg {
+  color: #0b0b0b;
+  height: 32px;
+  width: 32px;
+}
+
+.technical-grid h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.technical-grid p,
+.includes > div {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.includes > div {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.includes > div > svg {
+  margin-bottom: 16px;
+}
+
+/* 2. Una sola animación para todas las cards ----------------------------- */
+.path-card,
+.technical-grid article,
+.includes > div,
+.machine-card,
+.bento-card {
+  transition:
+    transform 0.32s var(--ease-fluid),
+    box-shadow 0.32s var(--ease-fluid),
+    border-color 0.24s ease;
+}
+
+.technical-grid article > svg,
+.includes > div > svg,
+.path-top svg {
+  transition: transform 0.32s var(--ease-fluid);
+}
+
+@media (hover: hover) and (width > 760px) {
+  .path-card:hover,
+  .technical-grid article:hover,
+  .includes > div:hover,
+  .machine-card:hover,
+  .bento-card:hover {
+    border-color: #d8cfbf;
+    box-shadow: 0 22px 40px -28px #00000059;
+    transform: translateY(-4px);
+  }
+
+  .path-card:nth-child(2):hover {
+    border-color: #0b0b0b;
+  }
+
+  .path-card:hover .path-top svg,
+  .technical-grid article:hover > svg,
+  .includes > div:hover > svg {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+/* 3. Pasos ("Cómo funciona", "Así de simple...") como línea de tiempo,
+      no como cards: evita dos bloques de cards seguidos. ------------------ */
+.process {
+  gap: 24px;
+}
+
+.process > div {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+  position: relative;
+  text-align: center;
+  transform: none;
+}
+
+.process > div:hover {
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.process > div > svg {
+  background: var(--background);
+  color: #8a7a5c;
+  height: 30px;
+  padding: 0 14px;
+  position: relative;
+  width: 30px;
+  z-index: 1;
+}
+
+.process > div:not(:last-child)::after {
+  border-top: 1px dashed #d8cfbf;
+  content: "";
+  left: calc(50% + 32px);
+  position: absolute;
+  right: calc(-50% + 32px - 24px);
+  top: 15px;
+}
+
+.process h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+
+.process p {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 240px;
+}
+
+.work-section .process > div > svg {
+  background: var(--soft);
+}
+
+@media (width <= 760px) {
+  .process {
+    gap: 22px;
+    grid-template-columns: 1fr;
+    margin-inline: auto;
+    max-width: 420px;
+  }
+
+  .process > div {
+    align-items: start;
+    column-gap: 16px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 0;
+    text-align: left;
+  }
+
+  .process > div > svg {
+    grid-row: span 2;
+    height: 26px;
+    padding: 2px 0 0;
+    width: 26px;
+  }
+
+  .process > div:not(:last-child)::after {
+    border-left: 1px dashed #d8cfbf;
+    border-top: 0;
+    bottom: -18px;
+    left: 13px;
+    right: auto;
+    top: 36px;
+  }
+
+  .process h3 {
+    font-size: 16.5px;
+    margin: 0 0 2px;
+  }
+
+  .process p {
+    font-size: 14.5px;
+    max-width: none;
+  }
+}
+
+/* 4. Heroes: imagen más protagonista y menos hueco entre texto e imagen --- */
+@media (width > 760px) {
+  .home-hero,
+  .detail-hero {
+    gap: clamp(28px, 3.2vw, 48px);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(44px, min(5.2vw, 8.6svh), 80px);
+  }
+
+  .detail-hero h1 {
+    font-size: clamp(42px, min(5vw, 8.4svh), 76px);
+  }
+}
+
+/* 5. Responsividad --------------------------------------------------------- */
+
+/* Pasos en una sola columna en celular (anula la regla antigua de 2 columnas) */
+@media (width <= 760px) {
+  .process {
+    gap: 22px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .process > :last-child:nth-child(odd) {
+    grid-column: auto !important;
+  }
+}
+
+/* Tablet: menú hamburguesa para que el logo no se comprima */
+@media (761px <= width <= 1023px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-toggle {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .detail-hero h1 {
+    font-size: clamp(34px, 4.4vw, 46px);
+  }
+
+  .form-section h2 {
+    font-size: clamp(32px, 4.4vw, 44px);
+  }
+}
+
+/* Palabras largas nunca se salen de su caja */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* Tablet: el hero se ajusta a su contenido, sin franjas vacías arriba y abajo */
+@media (761px <= width <= 1023px) {
+  .home-hero,
+  .detail-hero {
+    min-height: 0;
+    padding-block: 40px;
+  }
+
+  .hero-visual .photo,
+  .detail-hero .photo {
+    height: clamp(380px, 56vw, 560px);
+  }
+}
+
+/* ==========================================================================
+   PRESENTACIÓN 2026-12 (c): imágenes completas, heroes más anchos,
+   vitrina de restauración y galería con videos.
+   ========================================================================== */
+
+/* Imagen completa (sin recortar al maniquí) sobre fondo difuminado de la
+   misma foto. Uso: <div class="photo is-fit"> + img.photo-ambient + img.photo-main */
+.is-fit {
+  background: #e4e0da;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.is-fit.is-fit > img.photo-ambient {
+  filter: blur(32px) saturate(0.85);
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0.9;
+  position: absolute;
+  transform: scale(1.25);
+  width: 100%;
+  z-index: 0;
+}
+
+.is-fit.is-fit > img.photo-main {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.bento-card:hover .bento-media.is-fit > img.photo-ambient {
+  transform: scale(1.25);
+}
+
+/* Heroes: imagen más ancha, texto ajustado a su contenido */
+@media (width > 1023px) {
+  .home-hero,
+  .detail-hero {
+    gap: clamp(32px, 3vw, 48px);
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+
+  .detail-hero h1 {
+    font-size: clamp(40px, 4.3vw, 68px);
+  }
+}
+
+/* Subtítulos de sección: mismo estilo en todo el sitio */
+.section-heading p {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.55;
+  margin-top: 10px;
+  max-width: 560px;
+}
+
+/* Vitrina de restauración: resultado grande + proceso */
+.showcase-result {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  margin: 0 0 clamp(36px, 4vw, 52px);
+}
+
+.showcase-subtitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.gallery-play {
+  align-items: center;
+  background: #0b0b0bb3;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  height: 56px;
+  justify-content: center;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+}
+
+.gallery-play svg {
+  margin-left: 3px;
+}
+
+.lightbox-figure video {
+  background: #000;
+}
+
+@media (width <= 760px) {
+  .showcase-result {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .showcase-subtitle {
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+/* Bloque de confianza: texto con más cuerpo, tarjeta del logo proporcionada */
+.trust > div:first-child p {
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.55;
+  margin-top: 14px;
+  max-width: 440px;
+}
+
+.trust .numbers {
+  margin-top: 28px;
+}
+
+.trust-brand {
+  min-height: 240px;
+}
+
+.showcase-result {
+  max-height: 72svh;
+  width: 100%;
+}
+
+/* Galerías de servicio: mismo formato vertical que "Así trabajamos", en una
+   sola fila que se adapta a la cantidad de fotos (sin huecos). */
+@media (width > 760px) {
+  .gallery:not(.compact) {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .gallery:not(.compact) .photo {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (width <= 760px) {
+  .gallery:not(.compact) .photo {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Contacto: el título de la tarjeta oscura era negro sobre negro */
+.contact-whatsapp h2,
+.contact-whatsapp h2 em {
+  color: var(--primary-foreground);
+}
+
+.contact-whatsapp h2 em {
+  color: #c9bfad;
+}
+
+.map-placeholder .button {
+  margin-top: 14px;
+}
+
+/* Celular: el círculo de la flecha quedaba vacío al quitar las flechas */
+@media (width <= 760px) {
+  .bento-card .bento-cta,
+  .bento-card .bento-arrow {
+    display: none;
+  }
+}
