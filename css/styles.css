@@ -1471,10 +1471,20 @@ a.footer-social {
     padding-block: clamp(18px, 2.8svh, 28px);
   }
 
+  .home-hero .hero-copy {
+    display: contents;
+  }
+
   .hero-copy h1 {
     font-size: clamp(35px, min(10.2vw, 6svh), 44px);
     line-height: 1.06;
     margin: 0 0 10px;
+  }
+
+  .home-hero .hero-copy > h1 {
+    margin: 0;
+    order: 1;
+    width: 100%;
   }
 
   .hero-copy > p {
@@ -1483,9 +1493,21 @@ a.footer-social {
     max-width: 330px;
   }
 
+  .home-hero .hero-copy > p {
+    margin: 0 auto;
+    order: 3;
+    width: 100%;
+  }
+
   .hero-copy .button-row {
     gap: 8px 14px;
     margin-top: clamp(14px, 2.2svh, 20px);
+  }
+
+  .home-hero .hero-copy .button-row {
+    margin-top: 0;
+    order: 4;
+    width: 100%;
   }
 
   .hero-note {
@@ -1495,6 +1517,10 @@ a.footer-social {
   .hero-visual {
     padding-bottom: 0;
     width: 100%;
+  }
+
+  .home-hero .hero-visual {
+    order: 2;
   }
 
   .hero-visual .photo {
