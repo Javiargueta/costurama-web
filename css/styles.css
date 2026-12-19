@@ -4059,3 +4059,50 @@ html.has-lightbox .floating-whatsapp {
   transition-duration: .2s, 0s;
   transition-delay: 0s, .2s;
 }
+
+/* ===== SOBRIEDAD (f): pasos como línea de tiempo con puntos, sin íconos ni números =====
+   Los íconos quedan solo en las tarjetas de "qué hacemos"; así nunca hay dos
+   secciones de íconos seguidas. */
+.process > div > .process-dot {
+  background: #8a7a5c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px var(--background);
+  flex: none;
+  height: 9px;
+  margin-top: 12px;
+  position: relative;
+  width: 9px;
+  z-index: 1;
+}
+.work-section .process > div > .process-dot { box-shadow: 0 0 0 7px var(--soft); }
+.process > div:not(:last-child)::after {
+  border-top: 1px solid #e3ddd3;
+  left: calc(50% + 16px);
+  right: calc(-50% - 28px + 16px);
+  top: 16px;
+}
+.process h3 { margin-top: 20px; }
+@media (width <= 760px) {
+  .process > div { grid-template-columns: 9px auto; }
+  .process h3 { margin: 0; }
+  .process > div > .process-dot { align-self: center; margin-top: 0; }
+  .process > div:not(:last-child)::after {
+    border-left: 1px solid #e3ddd3;
+    border-top: 0;
+    bottom: -22px;
+    left: 4px;
+    top: 22px;
+  }
+}
+
+/* Nosotros: la historia en un párrafo, no en tarjetas */
+.story {
+  color: var(--muted-foreground);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.75;
+  margin: 0 auto;
+  max-width: 680px;
+  text-align: center;
+}
+section:has(> .story) > .section-heading { justify-content: center; text-align: center; }
+section:has(> .story) > .section-heading > div { margin-inline: auto; }
