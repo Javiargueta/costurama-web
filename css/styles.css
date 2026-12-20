@@ -4106,3 +4106,43 @@ html.has-lightbox .floating-whatsapp {
 }
 section:has(> .story) > .section-heading { justify-content: center; text-align: center; }
 section:has(> .story) > .section-heading > div { margin-inline: auto; }
+
+/* ===== DISEÑO (g): seis ajustes de sobriedad ===== */
+/* 1. "¿Qué necesitas hoy?": las tres tarjetas con el mismo estilo */
+.path-grid > .path-card:nth-child(2),
+.path-grid > .path-card:nth-child(2):hover {
+  background: #fff;
+  border-color: rgb(236, 230, 220);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  color: rgb(17, 17, 17);
+}
+.path-grid > .path-card:nth-child(2) h3,
+.path-grid > .path-card:nth-child(2) .path-top svg { color: rgb(11, 11, 11); }
+.path-grid > .path-card:nth-child(2) .path-bottom > span,
+.path-grid > .path-card:nth-child(2) .path-top > span { color: rgb(111, 106, 98); }
+.path-grid > .path-card:nth-child(2)::after { border-color: rgb(216, 207, 191); }
+
+/* 2 y 3. Confianza: sin cifra repetida y con foto real del taller */
+.trust { align-items: center; }
+.trust > div:first-child .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; }
+.trust-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  margin: 0;
+  overflow: hidden;
+}
+.trust-photo img { display: block; height: 100%; object-fit: cover; width: 100%; }
+
+/* 5. Galería: sin botones "+", leve acercamiento al pasar el cursor */
+.gallery-item { cursor: zoom-in; }
+.gallery-item .photo img { transition: transform .5s var(--ease-fluid, ease); }
+@media (hover: hover) {
+  .gallery-item:hover .photo img { transform: scale(1.04); }
+}
+
+/* 6. Footer: logotipo claro y legible sobre fondo oscuro */
+footer .logo .footer-logo {
+  filter: invert(1);
+  height: 44px;
+  width: auto;
+}
