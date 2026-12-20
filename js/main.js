@@ -335,292 +335,63 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. COTIZACIÓN PASO A PASO (una pregunta por pantalla)
-     Se usa en la ventana "Cotizar" y dentro de cada página de servicio.
+     5. VENTANA "¿QUÉ NECESITAS COTIZAR?"
      ------------------------------------------------------------------------ */
-  var QUOTE_SERVICES = {
-    empresariales: {
-      label: 'Uniformes empresariales',
-      steps: [
-        { key: 'Prendas', q: '¿Qué prendas necesitas?', options: ['Camisas', 'Camisas y pantalones', 'Uniforme completo', 'Aún por definir'] },
-        { key: 'Cantidad', q: '¿Cuántos uniformes, más o menos?', options: ['Menos de 10', 'De 10 a 50', 'Más de 50', 'Aún no sé'] },
-        { key: 'Logo', q: '¿Llevan logo bordado?', options: ['Sí, con logo bordado', 'No', 'Por definir'] },
-        { key: 'Fecha', q: '¿Para cuándo los necesitas?', type: 'date', label: 'Fecha de entrega' }
-      ]
-    },
-    escolares: {
-      label: 'Uniformes escolares',
-      steps: [
-        { key: 'Para', q: '¿Para quién son?', options: ['Un estudiante', 'Varios estudiantes', 'Un centro educativo'] },
-        { key: 'Prendas', q: '¿Qué prendas necesitas?', options: ['Camisa o blusa', 'Pantalón o falda', 'Uniforme completo'] },
-        { key: 'Fecha', q: '¿Para cuándo los necesitas?', type: 'date', label: 'Fecha de entrega' }
-      ]
-    },
-    medica: {
-      label: 'Ropa médica',
-      steps: [
-        { key: 'Prenda', q: '¿Qué prenda necesitas?', options: ['Scrubs (conjunto)', 'Filipina', 'Gabacha', 'Varias prendas'] },
-        { key: 'Cantidad', q: '¿Para cuántas personas?', options: ['Solo para mí', 'De 2 a 10', 'Más de 10'] },
-        { key: 'Logo', q: '¿Llevan logo bordado?', options: ['Sí, con logo bordado', 'No', 'Por definir'] }
-      ]
-    },
-    medida: {
-      label: 'Prenda a la medida',
-      steps: [
-        { key: 'Prenda', q: '¿Qué prenda tienes en mente?', options: ['Camisa', 'Pantalón', 'Vestido o falda', 'Otra prenda'] },
-        { key: 'Fecha', q: '¿Para cuándo la necesitas?', type: 'date', label: 'Fecha de entrega' }
-      ]
-    },
-    arreglo: {
-      label: 'Arreglo de ropa',
-      notes: 'Ej.: subir 3 cm el ruedo de un pantalón',
-      steps: [
-        { key: 'Arreglo', q: '¿Qué arreglo necesitas?', options: ['Ruedo o basta', 'Cambio de zíper', 'Entalle o ajuste', 'Botones o remiendo', 'Otro arreglo'] },
-        { key: 'Prendas', q: '¿Cuántas prendas son?', options: ['Una prenda', 'De 2 a 5', 'Más de 5'] }
-      ]
-    },
-    tecnico: {
-      label: 'Reparación de máquina',
-      notes: 'Marca y modelo, lo que notas al coser…',
-      steps: [
-        { key: 'Máquina', q: '¿Qué tipo de máquina es?', options: ['Doméstica', 'Industrial recta', 'Overlock', 'Otra'] },
-        { key: 'Falla', q: '¿Qué le pasa?', options: ['Salta puntadas o rompe el hilo', 'Hace ruido o se traba', 'No enciende o no avanza', 'Solo necesita mantenimiento'] }
-      ]
-    },
-    restauracion: {
-      label: 'Restauración de máquina',
-      notes: 'Marca, modelo, si tiene óxido o le faltan piezas…',
-      steps: [
-        { key: 'Máquina', q: '¿Qué máquina quieres restaurar?', options: ['Antigua o de pedal', 'Doméstica', 'Industrial'] },
-        { key: 'Estado', q: '¿En qué estado está?', options: ['Funciona, pero necesita ajuste', 'No funciona', 'Oxidada o con piezas faltantes', 'No estoy seguro'] }
-      ]
-    }
-  };
-  var QUOTE_ORDER = ['empresariales', 'escolares', 'medica', 'medida', 'arreglo', 'tecnico', 'restauracion'];
-
-  function escapeHtml(text) {
-    return String(text).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-    });
-  }
-
-  function formatDate(value) {
-    var parts = String(value).split('-');
-    return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : value;
-  }
-
-  /* Dibuja el asistente dentro de "root".
-     options.service   → servicio fijo (en páginas de servicio se omite la primera pregunta)
-     options.titleEl   → elemento donde va la pregunta (el título de la ventana)
-     options.onSubmit  → recibe el mensaje armado */
-  function mountQuoteWizard(root, options) {
-    var fixedService = options.service && QUOTE_SERVICES[options.service] ? options.service : '';
-    var state = { service: fixedService, answers: {}, step: 0, name: '', notes: '' };
-    var uid = 'qw' + Math.random().toString(36).slice(2, 8);
-
-    root.classList.add('qw');
-    root.innerHTML =
-      (options.titleEl ? '' : '<h3 class="qw-question" id="' + uid + '-q"></h3>') +
-      '<div class="qw-progress"><span></span><p class="qw-sr" aria-live="polite"></p></div>' +
-      '<div class="qw-body"></div>' +
-      '<div class="qw-summary" hidden><p class="eyebrow">Tu cotización</p><dl></dl></div>' +
-      '<button class="qw-back" type="button" hidden>' + icon('arrow-right', 15) + ' Atrás</button>';
-
-    var titleEl = options.titleEl || root.querySelector('.qw-question');
-    var bar = root.querySelector('.qw-progress > span');
-    var srStep = root.querySelector('.qw-sr');
-    var body = root.querySelector('.qw-body');
-    var summary = root.querySelector('.qw-summary');
-    var summaryList = summary.querySelector('dl');
-    var backBtn = root.querySelector('.qw-back');
-
-    // Lista de pasos según el servicio elegido
-    function stepList() {
-      var list = [];
-      if (!fixedService) { list.push({ kind: 'service' }); }
-      if (state.service) {
-        var steps = QUOTE_SERVICES[state.service].steps;
-        for (var i = 0; i < steps.length; i++) { list.push({ kind: 'question', def: steps[i] }); }
-        list.push({ kind: 'final' });
-      }
-      return list;
-    }
-
-    function renderSummary() {
-      var rows = '';
-      if (state.service && !fixedService) {
-        rows += '<div><dt>Servicio</dt><dd>' + escapeHtml(QUOTE_SERVICES[state.service].label) + '</dd></div>';
-      }
-      if (state.service) {
-        var steps = QUOTE_SERVICES[state.service].steps;
-        for (var i = 0; i < steps.length; i++) {
-          var value = state.answers[steps[i].key];
-          if (value) {
-            rows += '<div><dt>' + escapeHtml(steps[i].label || steps[i].key) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
-          }
-        }
-      }
-      summaryList.innerHTML = rows;
-      summary.hidden = rows === '';
-    }
-
-    function optionList(values, selected) {
-      var html = '<ul class="qw-options">';
-      for (var i = 0; i < values.length; i++) {
-        var isSel = values[i] === selected;
-        html += '<li><button type="button" aria-pressed="' + isSel + '" data-value="' + escapeHtml(values[i]) + '">' +
-          '<span>' + escapeHtml(values[i]) + '</span>' + (isSel ? icon('check', 18) : '') + '</button></li>';
-      }
-      return html + '</ul>';
-    }
-
-    function go(step) {
-      state.step = step;
-      render();
-    }
-
-    function next() { go(state.step + 1); }
-
-    function render() {
-      var list = stepList();
-      var current = list[state.step];
-      var totalSteps = fixedService || state.service ? list.length : QUOTE_SERVICES.empresariales.steps.length + 2;
-
-      bar.style.width = Math.round(((state.step + 1) / totalSteps) * 100) + '%';
-      srStep.textContent = 'Paso ' + (state.step + 1) + ' de ' + totalSteps;
-      backBtn.hidden = state.step === 0;
-      renderSummary();
-
-      var html = '';
-      if (current.kind === 'service') {
-        titleEl.textContent = '¿Qué necesitas cotizar?';
-        var labels = [];
-        for (var i = 0; i < QUOTE_ORDER.length; i++) { labels.push(QUOTE_SERVICES[QUOTE_ORDER[i]].label); }
-        html = optionList(labels, state.service ? QUOTE_SERVICES[state.service].label : '');
-      } else if (current.kind === 'question' && current.def.type === 'date') {
-        titleEl.textContent = current.def.q;
-        var saved = state.answers[current.def.key + '__raw'] || '';
-        html = '<form class="qw-form" novalidate>' +
-          '<label class="qw-field"><span>' + escapeHtml(current.def.label) + ' <em>(opcional)</em></span>' +
-          '<input type="date" name="fecha" value="' + escapeHtml(saved) + '"></label>' +
-          '<button class="button primary qw-submit" type="submit">Continuar</button>' +
-          '<button class="qw-skip" type="button">Aún no tengo fecha</button></form>';
-      } else if (current.kind === 'question') {
-        titleEl.textContent = current.def.q;
-        html = optionList(current.def.options, state.answers[current.def.key] || '');
-      } else {
-        titleEl.textContent = '¿A nombre de quién?';
-        var notesHint = QUOTE_SERVICES[state.service].notes || 'Colores, telas, tallas, una idea que tengas…';
-        html = '<form class="qw-form">' +
-          '<label class="qw-field"><span>Nombre</span>' +
-          '<input name="nombre" autocomplete="name" required placeholder="Tu nombre" value="' + escapeHtml(state.name) + '"></label>' +
-          '<label class="qw-field"><span>¿Algo más que debamos saber? <em>(opcional)</em></span>' +
-          '<textarea name="notas" rows="2" placeholder="' + escapeHtml(notesHint) + '">' + escapeHtml(state.notes) + '</textarea></label>' +
-          '<button class="button whatsapp qw-submit" type="submit">' + icon('message-circle', 18) + ' Enviar por WhatsApp</button>' +
-          '<p class="qw-note">Te respondemos con el precio y el tiempo de entrega. Si tienes fotos, puedes enviarlas en el chat.</p></form>';
-      }
-
-      body.innerHTML = '<div class="qw-step">' + html + '</div>';
-      bindStep(current);
-    }
-
-    function bindStep(current) {
-      var buttons = body.querySelectorAll('.qw-options button');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function () {
-          var value = this.getAttribute('data-value');
-          if (current.kind === 'service') {
-            var key = '';
-            for (var k = 0; k < QUOTE_ORDER.length; k++) {
-              if (QUOTE_SERVICES[QUOTE_ORDER[k]].label === value) { key = QUOTE_ORDER[k]; }
-            }
-            if (key !== state.service) { state.answers = {}; }
-            state.service = key;
-          } else {
-            state.answers[current.def.key] = value;
-          }
-          next();
-        });
-      }
-
-      var form = body.querySelector('.qw-form');
-      if (!form) { return; }
-
-      if (current.kind === 'question') {
-        var dateInput = form.querySelector('input[type="date"]');
-        form.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          state.answers[current.def.key + '__raw'] = dateInput.value;
-          state.answers[current.def.key] = dateInput.value ? formatDate(dateInput.value) : 'Por definir';
-          next();
-        });
-        form.querySelector('.qw-skip').addEventListener('click', function () {
-          state.answers[current.def.key + '__raw'] = '';
-          state.answers[current.def.key] = 'Por definir';
-          next();
-        });
-        return;
-      }
-
-      var nameInput = form.querySelector('[name="nombre"]');
-      var notesInput = form.querySelector('[name="notas"]');
-      nameInput.addEventListener('input', function () { state.name = nameInput.value; });
-      notesInput.addEventListener('input', function () { state.notes = notesInput.value; });
-      form.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        if (!nameInput.value.trim()) {
-          nameInput.classList.add('is-invalid');
-          nameInput.focus();
-          return;
-        }
-        var service = QUOTE_SERVICES[state.service];
-        var lines = ['Hola, Costurama. Me gustaría cotizar: ' + service.label.toLowerCase() + '.'];
-        for (var i = 0; i < service.steps.length; i++) {
-          var value = state.answers[service.steps[i].key];
-          if (value) { lines.push((service.steps[i].label || service.steps[i].key) + ': ' + value); }
-        }
-        lines.push('Nombre: ' + nameInput.value.trim());
-        if (notesInput.value.trim()) { lines.push('Detalles: ' + notesInput.value.trim()); }
-        options.onSubmit(lines.join('\n'));
-      });
-      nameInput.addEventListener('input', function () { nameInput.classList.remove('is-invalid'); });
-    }
-
-    backBtn.addEventListener('click', function () {
-      if (state.step > 0) { go(state.step - 1); }
-    });
-
-    render();
-  }
+  var QUOTE_OPTIONS = [
+    { label: 'Uniformes o prendas', icon: 'shirt', link: '/servicio-uniformes-empresariales#cotizacion' },
+    { label: 'Reparación y ajuste de ropa', icon: 'scissors', link: '/servicio-reparacion-y-ajuste#cotizacion' },
+    { label: 'Servicio técnico de máquinas', icon: 'wrench', link: '/servicio-tecnico#solicitud' },
+    { label: 'Restauración de máquinas', icon: 'machine', link: '/servicio-restauracion-de-maquinas#solicitud' }
+  ];
+  var quoteChoice = 0;
 
   function openQuote() {
     var modal = openModal('¿Qué necesitas cotizar?');
-    modal.classList.add('quote-sheet');
-    modal.parentNode.classList.add('is-sheet');
-    modal.insertAdjacentHTML('afterbegin', '<span class="sheet-handle" aria-hidden="true"></span>');
-    var holder = document.createElement('div');
-    modal.appendChild(holder);
-    mountQuoteWizard(holder, {
-      titleEl: modal.querySelector('h2'),
-      onSubmit: function (message) {
-        closeModal(!WHATSAPP_NUMBER);
-        openMessage(message);
-      }
-    });
-  }
 
-  // Formularios de cotización de cada página → asistente paso a paso
-  var pageQuoteForms = document.querySelectorAll('form.quote-form[data-service]');
-  for (var qf = 0; qf < pageQuoteForms.length; qf++) {
-    (function (form) {
-      var holder = document.createElement('div');
-      holder.className = 'qw-inline';
-      form.parentNode.replaceChild(holder, form);
-      mountQuoteWizard(holder, {
-        service: form.getAttribute('data-service'),
-        onSubmit: function (message) { openMessage(message); }
-      });
-    })(pageQuoteForms[qf]);
+    var choices = '';
+    for (var i = 0; i < QUOTE_OPTIONS.length; i++) {
+      var selected = (i === quoteChoice);
+      choices += '<button class="' + (selected ? 'selected' : '') + '" aria-pressed="' + selected + '">' +
+        icon(QUOTE_OPTIONS[i].icon, 24) + QUOTE_OPTIONS[i].label +
+        (selected ? icon('check', 19) : '') + '</button>';
+    }
+
+    modal.insertAdjacentHTML('beforeend',
+      '<p>Elige el servicio y te respondemos por WhatsApp con los siguientes pasos.</p>' +
+      '<div class="quote-choices">' + choices + '</div>' +
+      '<button class="button whatsapp" type="button">' + icon('message-circle', 18) +
+        ' Continuar por WhatsApp</button>' +
+      '<a class="modal-form-link" href="' + QUOTE_OPTIONS[quoteChoice].link + '">' +
+        'Prefiero llenar el formulario ' + icon('arrow-right', 16) + '</a>');
+
+    var buttons = modal.querySelectorAll('.quote-choices button');
+    var formLink = modal.querySelector('.modal-form-link');
+
+    function select(index) {
+      quoteChoice = index;
+      for (var j = 0; j < buttons.length; j++) {
+        var isSelected = (j === index);
+        buttons[j].classList.toggle('selected', isSelected);
+        buttons[j].setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        var oldCheck = buttons[j].querySelector('svg:last-child');
+        var hasCheck = buttons[j].querySelectorAll('svg').length > 1;
+        if (isSelected && !hasCheck) { buttons[j].insertAdjacentHTML('beforeend', icon('check', 19)); }
+        if (!isSelected && hasCheck && oldCheck) { oldCheck.remove(); }
+      }
+      formLink.setAttribute('href', QUOTE_OPTIONS[index].link);
+    }
+
+    for (var k = 0; k < buttons.length; k++) {
+      (function (index) {
+        buttons[index].addEventListener('click', function () { select(index); });
+      })(k);
+    }
+
+    modal.querySelector('.whatsapp').addEventListener('click', function () {
+      closeModal(!WHATSAPP_NUMBER);
+      openMessage('Hola, Costurama. Me gustaría cotizar: ' + QUOTE_OPTIONS[quoteChoice].label.toLowerCase() + '.');
+    });
+    formLink.addEventListener('click', function () { closeModal(); });
   }
 
   /* ------------------------------------------------------------------------
